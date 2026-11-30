@@ -15,6 +15,8 @@ import UserLogIn from "./components/UserLogIn"
 import UserSignUp from "./components/UserSignUp"
 import Venues from "./components/Venues"
 import { useAuth, type User } from "./context/AuthContext"
+import PaymentSuccess from "./components/PaymentSuccess"
+import PaymentCancel from "./components/PaymentCancel"
 
 function Layout() {
   return (
@@ -108,6 +110,7 @@ function App() {
             <Route path="admin/fixtures" element={<ManageFixtures />} />
           </Route>
           <Route path="payment/success" element={<PaymentSuccess />} />
+          <Route path="payment/cancel" element={<PaymentCancel />} />
         </Route>
       </Routes>
     </div>
