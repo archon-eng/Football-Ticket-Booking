@@ -22,7 +22,7 @@ const questions = [
       "No. You can explore venues and fixtures without signing in. Accounts are available for users and venue administrators.",
   },
   // {
-  //   question: "Does it have real payment system?",
+  //   question: "Does the estimate include real payment options?",
   //   answer:
   //     "Yes, original payment system is integrated and real credit or debit card can be used for payment.",
   // },
