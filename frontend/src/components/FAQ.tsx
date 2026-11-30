@@ -21,6 +21,11 @@ const questions = [
     answer:
       "No. You can explore venues and fixtures without signing in. Accounts are available for users and venue administrators.",
   },
+  // {
+  //   question: "Does it have real payment system?",
+  //   answer:
+  //     "Yes, original payment system is integrated and real credit or debit card can be used for payment.",
+  // },
 ]
 
 export default function FAQ() {
@@ -67,10 +72,7 @@ export default function FAQ() {
         <p className="text-sm text-text-muted">
           Ready to discover your next fixture?
         </p>
-        <Link
-          to="/fixtures"
-          className="luxury-button luxury-button-primary"
-        >
+        <Link to="/fixtures" className="luxury-button luxury-button-primary">
           Explore fixtures <span aria-hidden="true">↗</span>
         </Link>
       </div>
