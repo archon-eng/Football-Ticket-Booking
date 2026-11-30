@@ -62,7 +62,10 @@ function RequireUser({ role }: { role?: User["role"] }) {
 
   if (loading) {
     return (
-      <p className="mx-auto max-w-7xl px-5 py-12 text-sm text-text-muted" role="status">
+      <p
+        className="mx-auto max-w-7xl px-5 py-12 text-sm text-text-muted"
+        role="status"
+      >
         Checking your account...
       </p>
     )
@@ -104,6 +107,7 @@ function App() {
           <Route element={<RequireUser role="admin" />}>
             <Route path="admin/fixtures" element={<ManageFixtures />} />
           </Route>
+          <Route path="payment/success" element={<PaymentSuccess />} />
         </Route>
       </Routes>
     </div>
