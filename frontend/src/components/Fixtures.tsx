@@ -16,13 +16,13 @@ export default function Fixtures() {
               Find a fixture worth looking forward to.
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-text-muted">
-              Browse listed matches, compare the details, and consider your
-              next day at the ground.
+              Browse listed matches, compare the details, and consider your next
+              day at the ground.
             </p>
           </div>
         </div>
 
-        <p className="mt-6 text-xs leading-5 text-text-muted">
+        <p className="my-6 text-xs leading-5 text-text-muted">
           Fixture details and availability are subject to change.
         </p>
 
