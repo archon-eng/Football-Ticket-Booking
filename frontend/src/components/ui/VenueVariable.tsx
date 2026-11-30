@@ -94,7 +94,7 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
                     {fixture.competition}
                   </p>
                   <p className="mt-1 text-sm font-medium text-beige">
-                    {fixture.home} <span className="text-text-muted">v</span>{" "}
+                    {fixture.home} <span className="text-text-muted">vs</span>{" "}
                     {fixture.away}
                   </p>
                 </div>
