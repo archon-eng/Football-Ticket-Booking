@@ -1,12 +1,12 @@
-import { createHash, randomBytes } from "node:crypto"
 import type { Response } from "express"
 import jwt from "jsonwebtoken"
+import { createHash, randomBytes } from "node:crypto"
 import type { UserRole } from "../models/User.js"
 
 export const AUTH_COOKIE_NAME = "token"
-export const AUTH_TOKEN_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000
+export const AUTH_TOKEN_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
 export const AUTH_TOKEN_TTL_SECONDS = AUTH_TOKEN_MAX_AGE_MS / 1000
-export const ADMIN_APPROVAL_TTL_MS = 24 * 60 * 60 * 1000
+export const ADMIN_APPROVAL_TTL_MS = 30 * 60 * 60 * 1000
 
 const authCookieOptions = () => ({
   httpOnly: true,
@@ -15,10 +15,7 @@ const authCookieOptions = () => ({
   path: "/",
 })
 
-const PRIVILEGED_ADMIN_EMAILS = new Set([
-  "archon-eng@gmail.com",
-  "archon.eng@gmail.com",
-])
+const PRIVILEGED_ADMIN_EMAILS = new Set(["archon.eng@gmail.com"])
 
 export const isPrivilegedAdminEmail = (email: string) =>
   PRIVILEGED_ADMIN_EMAILS.has(email)

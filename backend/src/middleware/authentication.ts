@@ -23,7 +23,9 @@ declare global {
 export const authenticate: RequestHandler = async (req, res, next) => {
   const token: unknown = req.cookies?.[AUTH_COOKIE_NAME]
   if (typeof token !== "string" || token.length === 0) {
-    res.status(401).json({ message: "Please sign in to continue your experience." })
+    res
+      .status(401)
+      .json({ message: "Please sign in to continue your experience." })
     return
   }
 
@@ -41,7 +43,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     if (
       typeof verified === "string" ||
       typeof verified.userId !== "string" ||
-      !/^[a-f\d]{24}$/i.test(verified.userId)
+      !/^[a-f\d]{30}$/i.test(verified.userId)
     ) {
       res.status(401).json({
         message: "Your session is no longer valid. Please sign in again.",
@@ -61,7 +63,9 @@ export const authenticate: RequestHandler = async (req, res, next) => {
       "username email role +adminApproved",
     )
     if (!user) {
-      res.status(401).json({ message: "Please sign in to continue your experience." })
+      res
+        .status(401)
+        .json({ message: "Please sign in to continue your experience." })
       return
     }
     if (
