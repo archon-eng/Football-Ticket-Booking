@@ -9,7 +9,14 @@ dist
 build
 .vite
 .cache
+coverage
+*.tsbuildinfo
 
 # --- Environment Variables ---
 .env
-.env.local
+.env.*
+!.env.example
+
+# --- Logs & Operating System Files ---
+*.log
+.DS_Store
