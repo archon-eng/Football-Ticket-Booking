@@ -7,6 +7,7 @@ export interface IFixture extends Document {
   date: Date
   time: string
   venue: string
+  soldSeats: string[]
   createdAt: Date
   updatedAt: Date
 }
@@ -19,6 +20,7 @@ const fixtureSchema = new Schema<IFixture>(
     date: { type: Date, required: true },
     time: { type: String, required: true },
     venue: { type: String, required: true },
+    soldSeats: { type: [String], default: [] },
   },
   { timestamps: true },
 )

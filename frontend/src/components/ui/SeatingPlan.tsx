@@ -1,16 +1,17 @@
 interface SeatingPlanProps {
   selectedSeats: string[]
+  occupiedSeats: string[]
   onSeatToggle: (seat: string) => void
   maxSeats: number
 }
 
 const seats = Array.from({ length: 40 }, (_, index) => ({
   id: `${String.fromCharCode(65 + Math.floor(index / 8))}${(index % 8) + 1}`,
-  occupied: false,
 }))
 
 export default function SeatingPlan({
   selectedSeats,
+  occupiedSeats,
   onSeatToggle,
   maxSeats,
 }: SeatingPlanProps) {
@@ -46,7 +47,8 @@ export default function SeatingPlan({
         role="group"
         aria-label="Available seats"
       >
-        {seats.map(({ id, occupied }) => {
+        {seats.map(({ id }) => {
+          const occupied = occupiedSeats.includes(id)
           const isSelected = selectedSeats.includes(id)
           const isAtLimit = selectedSeats.length >= maxSeats
 

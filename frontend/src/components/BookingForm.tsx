@@ -1,4 +1,5 @@
-import { useMemo, useState, type SubmitEvent } from "react"
+import { useEffect, useMemo, useState, type SubmitEvent } from "react"
+import { useNavigate } from "react-router-dom"
 import { useAuth, type Fixture } from "../context/AuthContext"
 import SeatingPlan from "./ui/SeatingPlan"
 
@@ -32,10 +33,14 @@ const getFixtureLabel = (fixture: Fixture) =>
 
 export default function BookingForm() {
   const { fixtures, loadingFixtures } = useAuth()
+  const navigate = useNavigate()
   const [selectedFixtureKey, setSelectedFixtureKey] = useState("")
   const [category, setCategory] = useState(categories[0].label)
   const [selectedSeats, setSelectedSeats] = useState<string[]>([])
   const [reviewMessage, setReviewMessage] = useState("")
+  const [occupiedSeats, setOccupiedSeats] = useState<string[]>([])
+  const [seatError, setSeatError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
   const quantity = selectedSeats.length
   const ticketPriceCents =
     categories.find((item) => item.label === category)?.priceCents ?? 0

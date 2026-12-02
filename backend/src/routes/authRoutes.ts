@@ -15,6 +15,10 @@ import {
   updateFixture,
 } from "../controllers/fixtureController.js"
 import { authenticate, requireAdmin } from "../middleware/authentication.js"
+import {
+  createBooking,
+  getFixtureSeats,
+} from "../controllers/bookingController.js"
 
 const router = Router()
 
@@ -29,5 +33,7 @@ router.post("/fixture", authenticate, requireAdmin, newFixture)
 router.put("/fixture/:id", authenticate, requireAdmin, updateFixture)
 router.delete("/fixture/:id", authenticate, requireAdmin, deleteFixture)
 router.get("/get_fixtures", getFixtures)
+router.get("/fixture/:fixtureId/seats", getFixtureSeats)
+router.post("/booking", authenticate, createBooking)
 
 export default router
