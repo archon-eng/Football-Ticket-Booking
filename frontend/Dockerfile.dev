@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.14.0
 FROM node:${NODE_VERSION}-alpine
 
-ARG PNPM_VERSION=12.21.0
+ARG PNPM_VERSION=12.25.1
 RUN npm install -g pnpm@${PNPM_VERSION}
 
 # frontend setup

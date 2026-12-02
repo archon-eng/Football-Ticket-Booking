@@ -70,10 +70,7 @@ export default function BookingForm() {
 
   useEffect(() => {
     const fixtureId = selectedFixtureOption?.fixture._id
-    setSelectedSeats([])
-    setSeatError("")
     if (!fixtureId) {
-      setOccupiedSeats([])
       return
     }
 
@@ -206,6 +203,8 @@ export default function BookingForm() {
                 value={selectedFixtureKeyValue}
                 onChange={(event) => {
                   setSelectedFixtureKey(event.target.value)
+                  setSelectedSeats([])
+                  setSeatError("")
                   setReviewMessage("")
                 }}
                 disabled={loadingFixtures || fixtureOptions.length === 0}

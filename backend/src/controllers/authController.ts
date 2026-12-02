@@ -165,7 +165,7 @@ export const signUp = async (req: Request, res: Response) => {
 
     if (role === "admin") {
       if (isPrivilegedAdminEmail(email)) {
-        await User.create({
+        const user = await User.create({
           username: name,
           email,
           passwordHash,
@@ -177,7 +177,7 @@ export const signUp = async (req: Request, res: Response) => {
       }
 
       const { token, tokenHash } = createAdminApprovalToken()
-      const user = await User.create({
+      await User.create({
         username: name,
         email,
         passwordHash,
