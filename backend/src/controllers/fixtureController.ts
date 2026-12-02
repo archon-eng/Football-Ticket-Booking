@@ -8,20 +8,20 @@ const fixtureSchema = z.object({
   competition: z
     .string()
     .trim()
-    .min(1, { message: "Please provide the competition name." }),
+    .min(1, { message: "Enter the competition name." }),
   home: z
     .string()
     .trim()
-    .min(1, { message: "Please provide the home team." }),
+    .min(1, { message: "Enter the home team." }),
   away: z
     .string()
     .trim()
-    .min(1, { message: "Please provide the away team." }),
+    .min(1, { message: "Enter the away team." }),
   date: z.string().refine((date) => !Number.isNaN(Date.parse(date)), {
-    message: "Please provide a valid match date.",
+    message: "Enter a valid match date.",
   }),
-  time: z.string().trim().min(1, { message: "Please provide the match time." }),
-  venue: z.string().trim().min(1, { message: "Please provide the venue." }),
+  time: z.string().trim().min(1, { message: "Enter the match time." }),
+  venue: z.string().trim().min(1, { message: "Enter the venue." }),
 })
 
 export const newFixture = async (req: Request, res: Response) => {
@@ -37,7 +37,7 @@ export const newFixture = async (req: Request, res: Response) => {
     if (existingFixture) {
       return res.status(409).json({
         message:
-          "A fixture with these details already exists in the collection.",
+          "A match with these details is already on the schedule.",
       })
     }
 
@@ -58,7 +58,7 @@ export const newFixture = async (req: Request, res: Response) => {
     console.error("Fixture creation error:", error)
     return res.status(500).json({
       message:
-        "We were unable to save this fixture at this time. Please try again shortly.",
+        "We could not save this match. Please try again shortly.",
     })
   }
 }
@@ -68,7 +68,7 @@ export const updateFixture = async (req: Request, res: Response) => {
   if (typeof fixtureId !== "string" || !Types.ObjectId.isValid(fixtureId)) {
     return res
       .status(400)
-      .json({ message: "The selected fixture reference is invalid." })
+      .json({ message: "The selected match is invalid." })
   }
 
   const result = fixtureSchema.safeParse(req.body)
@@ -86,7 +86,7 @@ export const updateFixture = async (req: Request, res: Response) => {
     if (duplicate) {
       return res.status(409).json({
         message:
-          "A fixture with these details already exists in the collection.",
+          "A match with these details is already on the schedule.",
       })
     }
 
@@ -97,7 +97,7 @@ export const updateFixture = async (req: Request, res: Response) => {
     if (!fixture) {
       return res
         .status(404)
-        .json({ message: "We could not locate the requested fixture." })
+        .json({ message: "We could not find the requested match." })
     }
 
     return res.status(200).json({
@@ -115,7 +115,7 @@ export const updateFixture = async (req: Request, res: Response) => {
     console.error("Fixture update error:", error)
     return res.status(500).json({
       message:
-        "We were unable to update this fixture at this time. Please try again shortly.",
+        "We could not update this match. Please try again shortly.",
     })
   }
 }
@@ -125,7 +125,7 @@ export const deleteFixture = async (req: Request, res: Response) => {
   if (typeof fixtureId !== "string" || !Types.ObjectId.isValid(fixtureId)) {
     return res
       .status(400)
-      .json({ message: "The selected fixture reference is invalid." })
+      .json({ message: "The selected match is invalid." })
   }
 
   try {
@@ -133,18 +133,18 @@ export const deleteFixture = async (req: Request, res: Response) => {
     if (!fixture) {
       return res
         .status(404)
-        .json({ message: "We could not locate the requested fixture." })
+        .json({ message: "We could not find the requested match." })
     }
     await Booking.deleteMany({ fixture: fixtureId })
 
     return res
       .status(200)
-      .json({ message: "The fixture has been removed successfully." })
+      .json({ message: "The match has been removed from the schedule." })
   } catch (error) {
     console.error("Fixture deletion error:", error)
     return res.status(500).json({
       message:
-        "We were unable to remove this fixture at this time. Please try again shortly.",
+        "We could not remove this match. Please try again shortly.",
     })
   }
 }
@@ -157,7 +157,7 @@ export const getFixtures = async (_req: Request, res: Response) => {
     console.error("Fixture retrieval error:", error)
     return res.status(500).json({
       message:
-        "We were unable to load fixtures at this time. Please try again shortly.",
+        "We could not load matches. Please try again shortly.",
     })
   }
 }

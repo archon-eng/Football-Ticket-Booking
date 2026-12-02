@@ -5,15 +5,15 @@ export const connectDB = async () => {
 
   if (!MONGO_URI) {
     throw new Error(
-      "The database connection is not configured. Please provide a valid MongoDB connection string.",
+      "The MongoDB connection is not configured. Set MONGO_URI to a valid connection string.",
     )
   }
 
   try {
     await mongoose.connect(MONGO_URI)
-    console.log("MongoDB connection established successfully.")
+    console.log("MongoDB connection established.")
   } catch (error) {
-    console.error("Unable to establish a MongoDB connection:", error)
+    console.error("Could not establish a MongoDB connection:", error)
     process.exit(1)
   }
 }

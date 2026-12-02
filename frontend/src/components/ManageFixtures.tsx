@@ -100,8 +100,8 @@ export default function ManageFixtures() {
         },
       )
     } catch (error) {
-      console.error("Fixture save request failed:", error)
-      setServerError("We could not save the fixture. Please try again shortly.")
+      console.error("Match save request failed:", error)
+      setServerError("We could not save the match. Please try again shortly.")
       setSubmitting(false)
       setShowSaveConfirm(false)
       return
@@ -111,7 +111,7 @@ export default function ManageFixtures() {
     try {
       data = await response.json()
     } catch (error) {
-      console.error("Fixture save response was invalid:", error)
+      console.error("Match save response was invalid:", error)
       setServerError(
         "The server returned an invalid response. Please try again shortly.",
       )
@@ -122,7 +122,7 @@ export default function ManageFixtures() {
 
     if (!response.ok) {
       setServerError(
-        getApiMessage(data, "We could not save the fixture. Please try again."),
+        getApiMessage(data, "We could not save the match. Please try again."),
       )
       setSubmitting(false)
       setShowSaveConfirm(false)
@@ -132,16 +132,16 @@ export default function ManageFixtures() {
     try {
       await refreshFixtures()
     } catch (error) {
-      console.error("Fixture list refresh failed after saving:", error)
+      console.error("Match schedule refresh failed after saving:", error)
       setServerError(
-        "The fixture was saved, but the list could not be refreshed.",
+        "The match was saved, but the schedule could not be refreshed.",
       )
       setSubmitting(false)
       setShowSaveConfirm(false)
       return
     }
 
-    setSuccess(editingId ? "Fixture details updated." : "Fixture added.")
+    setSuccess(editingId ? "Match details updated." : "Match added.")
     resetForm()
     setSubmitting(false)
     setShowSaveConfirm(false)
@@ -149,7 +149,7 @@ export default function ManageFixtures() {
 
   const requestDelete = (fixture: Fixture) => {
     if (!fixture._id) {
-      setServerError("This fixture cannot be removed because its ID is unavailable.")
+      setServerError("This match cannot be removed because its ID is unavailable.")
       return
     }
     setServerError("")
@@ -160,7 +160,7 @@ export default function ManageFixtures() {
   const confirmDelete = async () => {
     const fixtureId = fixtureToDelete?._id
     if (!fixtureId) {
-      setServerError("This fixture cannot be removed because its ID is unavailable.")
+      setServerError("This match cannot be removed because its ID is unavailable.")
       setFixtureToDelete(null)
       return
     }
@@ -176,9 +176,9 @@ export default function ManageFixtures() {
         { method: "DELETE", credentials: "include" },
       )
     } catch (error) {
-      console.error("Fixture deletion request failed:", error)
+      console.error("Match removal request failed:", error)
       setServerError(
-        "We could not remove the fixture. Please try again shortly.",
+        "We could not remove the match. Please try again shortly.",
       )
       setDeletingId(null)
       setFixtureToDelete(null)
@@ -189,7 +189,7 @@ export default function ManageFixtures() {
     try {
       data = await response.json()
     } catch (error) {
-      console.error("Fixture deletion response was invalid:", error)
+      console.error("Match removal response was invalid:", error)
       setServerError(
         "The server returned an invalid response. Please try again shortly.",
       )
@@ -202,7 +202,7 @@ export default function ManageFixtures() {
       setServerError(
         getApiMessage(
           data,
-          "We could not remove the fixture. Please try again.",
+          "We could not remove the match. Please try again.",
         ),
       )
       setDeletingId(null)
@@ -213,16 +213,16 @@ export default function ManageFixtures() {
     try {
       await refreshFixtures()
     } catch (error) {
-      console.error("Fixture list refresh failed after deletion:", error)
+      console.error("Match schedule refresh failed after removal:", error)
       setServerError(
-        "The fixture was removed, but the list could not be refreshed.",
+        "The match was removed, but the schedule could not be refreshed.",
       )
       setDeletingId(null)
       setFixtureToDelete(null)
       return
     }
 
-    setSuccess("Fixture removed.")
+    setSuccess("Match removed.")
     if (editingId === fixture._id) resetForm()
     setDeletingId(null)
     setFixtureToDelete(null)
@@ -247,10 +247,10 @@ export default function ManageFixtures() {
     setDraft((current) => ({ ...current, [field]: value }))
   }
 
-  const saveConfirmLabel = editingId ? "Update fixture" : "Add fixture"
+  const saveConfirmLabel = editingId ? "Update match" : "Add match"
   const saveConfirmPrompt = editingId
-    ? "Would you like to save these changes to this fixture?"
-    : "Would you like to add this fixture to the schedule?"
+    ? "Would you like to save these changes to this match?"
+    : "Would you like to add this match to the schedule?"
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
@@ -259,10 +259,10 @@ export default function ManageFixtures() {
           Administration
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-beige">
-          Manage fixtures
+          Manage matches
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-text-muted">
-          Add fixtures, refine match details, or remove fixtures from the schedule.
+          Add matches, refine their details, or remove them from the schedule.
         </p>
       </section>
 
@@ -273,10 +273,10 @@ export default function ManageFixtures() {
         >
           <div>
             <h2 className="font-display text-xl font-semibold text-beige">
-              {editingId ? "Edit fixture" : "Add a fixture"}
+              {editingId ? "Edit match" : "Add a match"}
             </h2>
             <p className="mt-2 text-sm text-text-muted">
-              Enter the fixture details below.
+              Enter the match details below.
             </p>
           </div>
 
@@ -357,10 +357,10 @@ export default function ManageFixtures() {
               className="luxury-button luxury-button-primary px-5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? "Saving fixture..."
+                ?                 "Saving match..."
                 : editingId
                   ? "Save changes"
-                  : "Add fixture"}
+                  : "Add match"}
             </button>
             {editingId && (
               <button
@@ -377,19 +377,19 @@ export default function ManageFixtures() {
 
         <div>
           <h2 className="font-display text-xl font-semibold text-beige">
-            Current fixtures
+            Current matches
           </h2>
           {loadingFixtures ? (
             <p className="mt-4 text-sm text-text-muted" role="status">
-              Loading the fixture schedule...
+              Loading the match schedule...
             </p>
           ) : fixtures === null ? (
             <p className="mt-4 text-sm text-text-muted" role="alert">
-              We could not load the fixture schedule. You can still add a fixture.
+              We could not load the match schedule. You can still add a match.
             </p>
           ) : fixtures.length === 0 ? (
             <p className="mt-4 text-sm text-text-muted">
-              No fixtures are currently listed.
+              No matches are on the schedule at this time.
             </p>
           ) : (
             <ul className="mt-4 space-y-3">
@@ -458,9 +458,9 @@ export default function ManageFixtures() {
         prompt={
           fixtureToDelete
             ? `Would you like to remove ${fixtureToDelete.home} vs ${fixtureToDelete.away} from the schedule? This action cannot be undone.`
-            : "Would you like to remove this fixture from the schedule?"
+            : "Would you like to remove this match from the schedule?"
         }
-        confirmLabel="Delete fixture"
+        confirmLabel="Remove match"
         onCancel={() => {
           if (!deletingId) setFixtureToDelete(null)
         }}

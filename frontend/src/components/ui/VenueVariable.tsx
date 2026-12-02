@@ -47,13 +47,13 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
   if (venues.length === 0) {
     return (
       <p className="luxury-card my-8 px-6 py-10 text-sm text-text-muted">
-        No venue information is available for the current fixtures.
+        No stadium information is available for the current matches.
       </p>
     )
   }
 
   return (
-    <section className="mt-8 space-y-4" aria-label="Featured venues">
+    <section className="mt-8 space-y-4" aria-label="Featured stadiums">
       {venues.map((venue) => (
         <article
           key={venue.name.toLowerCase()}
@@ -63,7 +63,7 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-champagne">
                 {venue.fixtures.length} listed{" "}
-                {venue.fixtures.length === 1 ? "fixture" : "fixtures"}
+                {venue.fixtures.length === 1 ? "match" : "matches"}
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold tracking-normal text-beige sm:text-3xl">
                 {venue.name}
@@ -73,7 +73,7 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
               to="/fixtures"
               className="luxury-button luxury-button-secondary min-h-10 w-fit px-4"
             >
-              View fixtures <span aria-hidden="true">↗</span>
+              View matches <span aria-hidden="true">↗</span>
             </Link>
           </div>
 

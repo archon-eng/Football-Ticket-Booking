@@ -1,16 +1,16 @@
 # The Matchday
 
-The Matchday is a refined football fixture and seat-reservation experience. Guests can explore venues and matches, select seats, and reserve them through a clear, account-based booking flow. Administrators can manage fixtures after their access has been approved.
+The Matchday offers an elevated way to discover soccer matches, explore stadiums, and reserve seats. Guests can review seat availability and complete reservations through a clear, account-based experience. Administrators can manage the match schedule after their access has been approved.
 
 ## Features
 
-- Browse fixtures and venue details.
+- Browse the match schedule and stadium details.
 - Create user accounts and request administrator access.
-- Manage fixtures with an approved administrator account.
-- Review seat availability and reserve up to six seats per fixture.
+- Manage the match schedule with an approved administrator account.
+- Review seat availability and reserve up to six seats per match.
 - Reset account passwords through a time-limited email link.
 
-Reservations currently do not collect payment. Integrate a payment provider before offering tickets for sale.
+Reservations do not collect payment at this time. Integrate a payment provider before offering tickets for sale.
 
 ## Requirements
 

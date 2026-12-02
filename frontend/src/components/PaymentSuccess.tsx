@@ -32,13 +32,13 @@ export default function PaymentSuccess() {
           </h1>
           <p className="mt-3 text-sm text-text-muted">
             We could not locate the reservation details for this page. Start
-            with the fixture schedule to create a reservation.
+            with the match schedule to create a reservation.
           </p>
           <Link
             to="/fixtures"
             className="luxury-button luxury-button-primary mt-7"
           >
-            Explore fixtures
+            Explore matches
           </Link>
         </section>
       </div>
@@ -69,11 +69,15 @@ export default function PaymentSuccess() {
             ${(total / 100).toFixed(2)} estimated total
           </p>
         )}
+        <p className="mt-4 text-sm text-text-muted">
+          Your reservation holds the selected seats. No payment has been
+          collected.
+        </p>
         <Link
           to="/fixtures"
           className="luxury-button luxury-button-primary mt-8"
         >
-          Explore fixtures
+          Explore matches
         </Link>
       </section>
     </div>

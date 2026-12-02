@@ -13,8 +13,8 @@ interface FeaturedVenue {
 const featuredVenues: FeaturedVenue[] = [
   {
     src: stadiumImage,
-    title: "The home of football",
-    description: "An evening on one of football's grandest stages.",
+    title: "The home of soccer",
+    description: "An evening at one of London's most celebrated stadiums.",
     location: "London, England",
   },
   {
@@ -26,7 +26,7 @@ const featuredVenues: FeaturedVenue[] = [
   {
     src: championsImage,
     title: "Where history is made",
-    description: "A storied ground for moments that stay with you.",
+    description: "A proud soccer tradition celebrated across generations.",
     location: "A matchday destination",
   },
 ]
@@ -37,7 +37,7 @@ export default function Dashboard() {
       <section className="relative isolate flex min-h-[min(72vh,720px)] items-end overflow-hidden border-b border-border sm:min-h-160">
         <img
           src={stadiumImage}
-          alt="A floodlit football stadium before kick-off"
+          alt="A soccer stadium glowing under the lights"
           fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
@@ -46,35 +46,35 @@ export default function Dashboard() {
 
         <div className="mx-auto w-full max-w-7xl px-5 pb-14 pt-24 sm:px-8 sm:pb-20 lg:px-12">
           <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">
-            <span className="h-px w-8 bg-champagne" />A different kind of
+            <span className="h-px w-8 bg-champagne" />A more considered
             matchday
           </p>
           <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-normal text-beige sm:text-6xl lg:text-7xl">
             A great match deserves a place in the stands.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-beige/80 sm:text-lg">
-            Discover fixtures, explore remarkable grounds, and choose a seating
-            tier that suits your day.
+            Explore upcoming matches, discover remarkable stadiums, and choose
+            a seating tier that suits your day.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               to="/fixtures"
               className="luxury-button luxury-button-primary"
             >
-              Explore fixtures
+              Explore matches
             </Link>
             <Link
               to="/venues"
               className="luxury-button luxury-button-secondary"
             >
-              Explore venues
+              Explore stadiums
             </Link>
           </div>
 
           <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-beige/20 pt-5 text-xs uppercase tracking-[0.16em] text-beige/70">
-            <span>Listed fixtures</span>
+            <span>Listed matches</span>
             <span>Clear seating estimates</span>
-            <span>Remarkable grounds</span>
+            <span>Remarkable stadiums</span>
           </div>
         </div>
       </section>
@@ -83,17 +83,17 @@ export default function Dashboard() {
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
-              Find your next occasion
+              Find your next matchday
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal text-beige sm:text-4xl">
-              Grounds worth discovering
+              Stadiums worth discovering
             </h2>
           </div>
           <Link
             to="/venues"
             className="w-fit border-b border-champagne/60 pb-1 text-sm font-medium text-beige transition-colors hover:border-champagne"
           >
-            Explore all venues <span aria-hidden="true">↗</span>
+            Explore all stadiums <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -123,7 +123,7 @@ export default function Dashboard() {
                   {venue.description}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-beige">
-                  Discover venues <span aria-hidden="true">↗</span>
+                  Discover stadiums <span aria-hidden="true">↗</span>
                 </span>
               </div>
               <span className="absolute right-5 top-5 text-xs tracking-[0.18em] text-beige/70">
@@ -140,12 +140,12 @@ export default function Dashboard() {
             [
               "01",
               "A considered matchday",
-              "Find a fixture and seating tier that suit you.",
+              "Find a match and seating tier that suit you.",
             ],
             [
               "02",
               "Clear choices",
-              "Review seating options before you decide.",
+              "Review your seating options before you decide.",
             ],
             [
               "03",

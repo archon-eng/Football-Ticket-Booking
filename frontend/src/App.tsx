@@ -31,7 +31,7 @@ function Layout() {
           <p className="font-display text-sm font-semibold tracking-[0.08em] text-beige">
             THE MATCHDAY{" "}
             <span className="font-sans font-normal text-text-muted">
-              · Ticket house
+              · Matchday reservations
             </span>
           </p>
           <nav aria-label="Footer navigation" className="flex gap-5">
@@ -39,13 +39,13 @@ function Layout() {
               to="/fixtures"
               className="transition-colors hover:text-champagne"
             >
-              Fixtures
+              Matches
             </NavLink>
             <NavLink
               to="/venues"
               className="transition-colors hover:text-champagne"
             >
-              Venues
+              Stadiums
             </NavLink>
             <NavLink
               to="/faq"

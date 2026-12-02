@@ -41,7 +41,7 @@ export default function SeatingPlan({
 
       <div className="mx-auto mt-7 h-1 max-w-[72%] bg-champagne/70" />
       <p className="mb-6 mt-2 text-center text-[0.65rem] uppercase tracking-[0.18em] text-text-muted">
-        Pitch
+        Field
       </p>
 
       <div

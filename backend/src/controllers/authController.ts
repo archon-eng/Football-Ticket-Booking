@@ -20,7 +20,7 @@ import { hashPassword, verifyPassword } from "../utils/password.js"
 const emailSchema = z
   .string()
   .trim()
-  .pipe(z.email({ message: "Please provide a valid email address." }))
+  .pipe(z.email({ message: "Enter a valid email address." }))
   .transform((email) => email.toLowerCase())
 
 const signUpSchema = z.object({
@@ -29,10 +29,10 @@ const signUpSchema = z.object({
   password: z
     .string()
     .min(8, {
-      message: "Your password must contain at least eight characters.",
+      message: "Your password must be at least eight characters long.",
     })
     .max(128, {
-      message: "Your password must not exceed 128 characters.",
+      message: "Your password must be no more than 128 characters long.",
     }),
   role: z.enum(["user", "admin"]),
 })
@@ -41,8 +41,8 @@ const logInSchema = z.object({
   email: emailSchema,
   password: z
     .string()
-    .min(1, { message: "Please enter your password." })
-    .max(128, { message: "Please enter a valid password." }),
+    .min(1, { message: "Enter your password." })
+    .max(128, { message: "Your password must be no more than 128 characters long." }),
   role: z.enum(["user", "admin"]),
 })
 
@@ -51,10 +51,10 @@ const passwordResetSchema = z.object({
   password: z
     .string()
     .min(8, {
-      message: "Your password must contain at least eight characters.",
+      message: "Your password must be at least eight characters long.",
     })
     .max(128, {
-      message: "Your password must not exceed 128 characters.",
+      message: "Your password must be no more than 128 characters long.",
     }),
 })
 
@@ -62,7 +62,7 @@ const profileUpdateSchema = z.strictObject({
   username: z
     .string()
     .trim()
-    .min(1, { message: "Please provide your name." })
+    .min(1, { message: "Enter your name." })
     .max(64),
   email: emailSchema,
 })
@@ -111,7 +111,7 @@ const approvalPage = (
   const safeTitle = escapeApprovalHtml(title)
   const safeMessage = escapeApprovalHtml(message)
   const actionLabel =
-    action === "approve" ? "Approve Administrator Access" : "Decline Access Request"
+    action === "approve" ? "Approve administrator access" : "Decline access request"
   const actionBackground = action === "approve" ? "#d6c19b" : "transparent"
   const actionColor = action === "approve" ? "#11100e" : "#f2ebdd"
   const actionBorder =
@@ -141,19 +141,19 @@ const approvalPage = (
             <div style="width:36px;height:36px;border:1px solid rgba(214,193,155,0.45);border-radius:10px;color:#d6c19b;font:700 17px/36px Manrope, Inter, sans-serif;text-align:center;">M</div>
             <div>
               <p style="margin:0;color:#f2ebdd;font:700 12px/1.2 Manrope, Inter, sans-serif;letter-spacing:0.08em;">THE MATCHDAY</p>
-              <p style="margin:4px 0 0;color:#a79b89;font:600 9px/1.2 Inter, sans-serif;letter-spacing:0.16em;text-transform:uppercase;">Private Box Office</p>
+              <p style="margin:4px 0 0;color:#a79b89;font:600 9px/1.2 Inter, sans-serif;letter-spacing:0.16em;text-transform:uppercase;">Guest services</p>
             </div>
           </div>
-          <p style="margin:0;color:#d6c19b;font:600 10px/1.2 Inter, sans-serif;letter-spacing:0.14em;text-transform:uppercase;">Executive Access</p>
+          <p style="margin:0;color:#d6c19b;font:600 10px/1.2 Inter, sans-serif;letter-spacing:0.14em;text-transform:uppercase;">Administrator review</p>
         </div>
 
-        <p style="margin:0 0 14px;color:#d6c19b;font:700 10px/1.4 Inter, sans-serif;letter-spacing:0.2em;text-transform:uppercase;">Venue Governance</p>
+        <p style="margin:0 0 14px;color:#d6c19b;font:700 10px/1.4 Inter, sans-serif;letter-spacing:0.2em;text-transform:uppercase;">Account services</p>
         <h1 style="margin:0;color:#f2ebdd;font:600 34px/1.15 Manrope, Inter, sans-serif;letter-spacing:-0.02em;">${safeTitle}</h1>
         <p style="margin:18px 0 0;color:#c9c0b1;font:400 16px/1.75 Inter, sans-serif;max-width:56ch;">${safeMessage}</p>
         ${form}
       </section>
       <footer style="padding:18px 36px;border-top:1px solid rgba(242,235,221,0.1);color:#8f8576;font:400 11px/1.7 Inter, sans-serif;">
-        The Matchday &middot; Secure administrative access review
+        The Matchday &middot; Secure administrator access review
       </footer>
     </main>
   </body>
@@ -171,7 +171,7 @@ export const signUp = async (req: Request, res: Response) => {
     if (isPrivilegedAdminEmail(email) && role !== "admin") {
       return res.status(403).json({
         message:
-          "This email address is reserved exclusively for administrator access. Please use the administrator sign-in option.",
+          "This email address is reserved for administrator access. Select Administrator sign-in to continue.",
       })
     }
 
@@ -181,7 +181,7 @@ export const signUp = async (req: Request, res: Response) => {
     if (existingUser) {
       return res.status(409).json({
         message:
-          "An account with this email address already exists. Please sign in to continue.",
+          "An account with this email address already exists. Sign in or use a different email address.",
       })
     }
 
@@ -224,13 +224,13 @@ export const signUp = async (req: Request, res: Response) => {
         console.error("Admin approval email could not be sent:", error)
         return res.status(202).json({
           message:
-            "Your administrator access request has been received and is awaiting review. At this time, the authorization email could not be delivered. Please try signing in later, and we will gladly assist in resending it.",
+            "Your administrator access request is awaiting review. We could not deliver the review email. Please try again later to request a new message.",
         })
       }
 
       return res.status(202).json({
         message:
-          "Your administrator access request has been received and is now awaiting review.",
+          "Your administrator access request has been received and is awaiting review.",
       })
     }
 
@@ -255,7 +255,7 @@ export const signUp = async (req: Request, res: Response) => {
     console.error("SignUp Error:", error)
     return res.status(500).json({
       message:
-        "We were unable to complete your account request at this time. Please try again shortly.",
+        "We could not complete your account request. Please try again shortly.",
     })
   }
 }
@@ -271,7 +271,7 @@ export const logIn = async (req: Request, res: Response) => {
     if (isPrivilegedAdminEmail(email) && role !== "admin") {
       return res.status(403).json({
         message:
-          "This email address is reserved exclusively for administrator access. Please use the administrator sign-in option.",
+          "This email address is reserved for administrator access. Select Administrator sign-in to continue.",
       })
     }
 
@@ -281,7 +281,7 @@ export const logIn = async (req: Request, res: Response) => {
     if (!user) {
       return res.status(401).json({
         message:
-          "We could not verify the credentials provided. Please review your details and try again.",
+          "We could not verify those sign-in details. Check your information and try again.",
       })
     }
 
@@ -289,7 +289,7 @@ export const logIn = async (req: Request, res: Response) => {
     if (!isMatch || user.role !== role) {
       return res.status(401).json({
         message:
-          "We could not verify the credentials provided. Please review your details and try again.",
+          "We could not verify those sign-in details. Check your information and try again.",
       })
     }
 
@@ -321,19 +321,19 @@ export const logIn = async (req: Request, res: Response) => {
           await user.save()
           return res.status(202).json({
             message:
-              "Your administrator access request remains under review. At this time, the authorization email could not be delivered. Please try signing in again later, and we will be pleased to resend it.",
+              "Your administrator access request remains under review. We could not deliver the review email. Please try again later to request a new message.",
           })
         }
 
         return res.status(202).json({
           message:
-            "A new administrator access authorization request has been sent for your review.",
+            "A new administrator access review email has been sent.",
         })
       }
 
       return res.status(202).json({
         message:
-          "Your administrator access request is currently under review. We appreciate your patience.",
+          "Your administrator access request is under review. Thank you for your patience.",
       })
     }
 
@@ -346,7 +346,7 @@ export const logIn = async (req: Request, res: Response) => {
     console.error("LogIn Error:", error)
     return res.status(500).json({
       message:
-        "We were unable to complete your sign-in at this time. Please try again shortly.",
+        "We could not complete your sign-in. Please try again shortly.",
     })
   }
 }
@@ -355,7 +355,7 @@ export const logOut = (_req: Request, res: Response) => {
   clearAuthCookie(res)
   return res
     .status(200)
-    .json({ message: "You have been signed out successfully." })
+    .json({ message: "You have signed out successfully." })
 }
 
 export const requestPasswordReset = async (req: Request, res: Response) => {
@@ -404,13 +404,13 @@ export const requestPasswordReset = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       message:
-        "If an account is registered with that address, a secure password-reset link will be sent shortly.",
+        "If an account is registered with that email address, a secure password-reset link will arrive shortly.",
     })
   } catch (error) {
     console.error("Password-reset request failed:", error)
     return res.status(500).json({
       message:
-        "We could not process your password-reset request at this time. Please try again shortly.",
+        "We could not process your password-reset request. Please try again shortly.",
     })
   }
 }
@@ -424,7 +424,7 @@ export const completePasswordReset = async (req: Request, res: Response) => {
     !result.success
   ) {
     return res.status(400).json({
-      message: "The password-reset request is invalid or incomplete.",
+      message: "This password-reset request is invalid or incomplete.",
       ...(result.success
         ? {}
         : { errors: getAuthValidationErrors(result.error) }),
@@ -469,13 +469,13 @@ export const completePasswordReset = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       message:
-        "Your password has been updated securely. You may now sign in with your new password.",
+        "Your password has been updated. You may now sign in with your new password.",
     })
   } catch (error) {
     console.error("Password-reset completion failed:", error)
     return res.status(500).json({
       message:
-        "We could not update your password at this time. Please request a new reset link and try again.",
+        "We could not update your password. Request a new reset link and try again.",
     })
   }
 }
@@ -484,7 +484,7 @@ export const getMe = (req: Request, res: Response) => {
   if (!req.auth) {
     return res
       .status(401)
-      .json({ message: "Please sign in to continue your experience." })
+      .json({ message: "Please sign in to access your account." })
   }
 
   return res.status(200).json({
@@ -516,8 +516,8 @@ export const reviewAdminApproval = async (req: Request, res: Response) => {
       .type("html")
       .send(
         approvalPage(
-          "Invalid Authorization Request",
-          "The administrator authorization link you followed is invalid or incomplete. Please request a new review invitation and try again.",
+          "Invalid administrator access request",
+          "This administrator review link is invalid or incomplete. Request a new review email and try again.",
         ),
       )
   }
@@ -530,8 +530,8 @@ export const reviewAdminApproval = async (req: Request, res: Response) => {
         .type("html")
         .send(
           approvalPage(
-            "Authorization Request Unavailable",
-            "This administrator authorization request has expired or has already been completed. If access is still required, a new request may be submitted from the sign-in page.",
+            "Administrator access request unavailable",
+            "This administrator access request has expired or has already been completed. If access is still required, submit a new request from the sign-in page.",
           ),
         )
     }
@@ -542,11 +542,11 @@ export const reviewAdminApproval = async (req: Request, res: Response) => {
       .send(
         approvalPage(
           action === "approve"
-            ? "Approve Administrator Access"
-            : "Decline Administrator Access",
+            ? "Approve administrator access"
+            : "Decline administrator access",
           action === "approve"
-            ? "Please confirm that you wish to grant administrator access for this account."
-            : "Please confirm that you wish to decline this administrator access request.",
+            ? "Confirm that you would like to grant administrator access to this account."
+            : "Confirm that you would like to decline this administrator access request.",
           token,
           action,
         ),
@@ -558,8 +558,8 @@ export const reviewAdminApproval = async (req: Request, res: Response) => {
       .type("html")
       .send(
         approvalPage(
-          "Authorization Temporarily Unavailable",
-          "We were unable to present this authorization request at this time. Please try again shortly.",
+          "Administrator review temporarily unavailable",
+          "We could not display this administrator access request. Please try again shortly.",
         ),
       )
   }
@@ -580,8 +580,8 @@ export const completeAdminApproval = async (req: Request, res: Response) => {
       .type("html")
       .send(
         approvalPage(
-          "Invalid Authorization Request",
-          "This administrator authorization request could not be validated. Please return to the review invitation and try again.",
+          "Invalid administrator access request",
+          "We could not verify this administrator access request. Return to the review email and try again.",
         ),
       )
   }
@@ -609,8 +609,8 @@ export const completeAdminApproval = async (req: Request, res: Response) => {
         .type("html")
         .send(
           approvalPage(
-            "Authorization Request Unavailable",
-            "This administrator authorization request has expired or has already been completed.",
+            "Administrator access request unavailable",
+            "This administrator access request has expired or has already been completed.",
           ),
         )
     }
@@ -621,10 +621,10 @@ export const completeAdminApproval = async (req: Request, res: Response) => {
       .send(
         approvalPage(
           action === "approve"
-            ? "Administrator Access Approved"
-            : "Administrator Access Declined",
+            ? "Administrator access approved"
+            : "Administrator access declined",
           action === "approve"
-            ? "Administrator access has been approved. The account is now active and may sign in."
+            ? "Administrator access has been approved. This account may now sign in."
             : "This administrator access request has been declined.",
         ),
       )
@@ -635,8 +635,8 @@ export const completeAdminApproval = async (req: Request, res: Response) => {
       .type("html")
       .send(
         approvalPage(
-          "Authorization Temporarily Unavailable",
-          "We were unable to complete this authorization request at this time. Please try again shortly.",
+          "Administrator review temporarily unavailable",
+          "We could not complete this administrator access request. Please try again shortly.",
         ),
       )
   }
@@ -647,7 +647,7 @@ export const updateProfile = async (req: Request, res: Response) => {
   if (!auth?.userId) {
     return res
       .status(401)
-      .json({ message: "Please sign in to continue your experience." })
+      .json({ message: "Please sign in to update your account." })
   }
 
   const result = profileUpdateSchema.safeParse(req.body)
@@ -660,7 +660,7 @@ export const updateProfile = async (req: Request, res: Response) => {
   if (isPrivilegedAdminEmail(currentEmail) && nextEmail !== currentEmail) {
     return res.status(403).json({
       message:
-        "The email address associated with this privileged administrator account cannot be changed.",
+        "The email address associated with this administrator account cannot be changed.",
     })
   }
   if (
@@ -669,7 +669,7 @@ export const updateProfile = async (req: Request, res: Response) => {
   ) {
     return res.status(403).json({
       message:
-        "This email address is reserved exclusively for administrator access.",
+        "This email address is reserved for administrator access.",
     })
   }
 
@@ -690,14 +690,14 @@ export const updateProfile = async (req: Request, res: Response) => {
     if (isDuplicateKeyError(error)) {
       return res.status(409).json({
         message:
-          "An account with this email address already exists. Please choose a different email address.",
+          "An account with this email address already exists. Choose a different email address.",
       })
     }
 
     console.error("Profile update error:", error)
     return res.status(500).json({
       message:
-        "We were unable to update your profile at this time. Please try again shortly.",
+        "We could not update your account details. Please try again shortly.",
     })
   }
 }

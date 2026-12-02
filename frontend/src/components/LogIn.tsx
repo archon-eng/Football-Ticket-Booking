@@ -32,7 +32,7 @@ export default function LogIn() {
             </div>
             <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted">
               The Matchday <span className="mx-2 text-champagne/50">/</span>{" "}
-              Ticket house
+              Matchday reservations
             </p>
           </div>
         </div>
@@ -61,10 +61,10 @@ export default function LogIn() {
                 </span>
                 <span>
                   <span className="block text-base font-semibold text-beige">
-                    User account
+                    Guest account
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    Explore fixtures and plan your next matchday
+                    Explore matches and plan your next matchday
                   </span>
                 </span>
               </span>
@@ -83,10 +83,10 @@ export default function LogIn() {
                 </span>
                 <span>
                   <span className="block text-base font-semibold text-beige">
-                    Venue administration
+                    Stadium administration
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    Manage venue and fixture details
+                    Manage stadium and match details
                   </span>
                 </span>
               </span>

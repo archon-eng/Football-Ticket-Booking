@@ -2,9 +2,9 @@ import { Link } from "react-router-dom"
 
 const questions = [
   {
-    question: "How can I explore a fixture?",
+    question: "How can I explore a match?",
     answer:
-      "Browse the fixture collection, select a match, and choose Explore seating to review available tiers and reservation pricing.",
+      "Browse the match schedule, select a match, and choose Explore seating to review available tiers and reservation pricing.",
   },
   {
     question: "Can I choose my seating tier?",
@@ -19,12 +19,12 @@ const questions = [
   {
     question: "Is payment collected online?",
     answer:
-      "No. Confirming a reservation holds the selected seats but does not collect payment. Online payment will become available when a secure payment service is introduced.",
+      "No. Confirming a reservation holds the selected seats but does not collect payment. Online payment is not available at this time.",
   },
   {
     question: "Do I need an account to explore?",
     answer:
-      "No. Explore venues and fixtures without signing in. An account is required to reserve seats; administrator accounts are subject to approval.",
+      "No. Explore stadiums and matches without signing in. An account is required to reserve seats; administrator accounts are subject to approval.",
   },
 ]
 
@@ -73,7 +73,7 @@ export default function FAQ() {
           Ready to discover your next matchday?
         </p>
         <Link to="/fixtures" className="luxury-button luxury-button-primary">
-          Explore fixtures <span aria-hidden="true">↗</span>
+          Explore matches <span aria-hidden="true">↗</span>
         </Link>
       </div>
     </div>

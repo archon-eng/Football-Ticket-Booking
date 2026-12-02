@@ -122,7 +122,7 @@ export default function BookingForm() {
     setSeatError("")
 
     if (!selectedFixtureOption) {
-      setReviewMessage("Please select a fixture to continue.")
+      setReviewMessage("Please select a match to continue.")
       return
     }
 
@@ -197,7 +197,7 @@ export default function BookingForm() {
             Choose your view of the game.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-text-muted">
-            Select a fixture, seating tier, and seats to review a clear price
+            Select a match, seating tier, and seats to review a clear price
             estimate before you decide.
           </p>
 
@@ -210,7 +210,7 @@ export default function BookingForm() {
                 htmlFor="fixture"
                 className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary"
               >
-                Fixture
+                Match
               </label>
               <select
                 id="fixture"
@@ -225,11 +225,11 @@ export default function BookingForm() {
                 className="min-h-12 w-full rounded-xl border border-border bg-background px-4 text-sm text-beige outline-none transition-colors focus:border-champagne focus:ring-4 focus:ring-champagne/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loadingFixtures ? (
-                  <option value="">Loading fixtures...</option>
+                  <option value="">Loading matches...</option>
                 ) : fixtures === null ? (
-                  <option value="">Fixtures unavailable</option>
+                  <option value="">Matches unavailable</option>
                 ) : fixtureOptions.length === 0 ? (
-                  <option value="">No fixtures available</option>
+                  <option value="">No matches available</option>
                 ) : (
                   fixtureOptions.map((option) => (
                     <option key={option.key} value={option.key}>
@@ -240,13 +240,13 @@ export default function BookingForm() {
               </select>
               {!loadingFixtures && fixtures === null && (
                 <p className="mt-2 text-sm text-text-muted" role="status">
-                  Fixtures are temporarily unavailable. Please try again
+                  Match details are temporarily unavailable. Please check back
                   shortly.
                 </p>
               )}
               {!loadingFixtures && fixtures?.length === 0 && (
                 <p className="mt-2 text-sm text-text-muted">
-                  No fixtures are currently listed.
+                  No matches are on the schedule at this time.
                 </p>
               )}
             </div>
@@ -277,7 +277,7 @@ export default function BookingForm() {
                     </span>
                     <span className="tabular-nums text-text-secondary">
                       {formatPrice(item.priceCents)}{" "}
-                      <span className="text-text-muted">/ ticket</span>
+                      <span className="text-text-muted">/ seat</span>
                     </span>
                   </label>
                 ))}
@@ -293,7 +293,7 @@ export default function BookingForm() {
             />
             {selectedFixtureId && !availabilityIsCurrent && !seatError && (
               <p className="text-sm text-text-muted" role="status">
-                Loading seat availability...
+                Checking seat availability...
               </p>
             )}
             {seatError && (
@@ -327,17 +327,17 @@ export default function BookingForm() {
           <h2 className="mt-4 font-display text-2xl font-semibold tracking-normal text-beige">
             {selectedFixtureOption
               ? `${selectedFixtureOption.fixture.home} vs ${selectedFixtureOption.fixture.away}`
-              : "Select a fixture"}
+              : "Select a match"}
           </h2>
           <p className="mt-2 text-sm text-text-muted">
-            {category} · {quantity}             {quantity === 1 ? "seat" : "seats"}
+            {category} · {quantity} {quantity === 1 ? "seat" : "seats"}
           </p>
           <p className="mt-3 text-xs leading-5 text-text-muted">
             {selectedFixtureOption
               ? `${selectedFixtureOption.fixture.competition} · ${formatFixtureDate(selectedFixtureOption.fixture.date)} · ${selectedFixtureOption.fixture.time} · ${selectedFixtureOption.fixture.venue}`
               : loadingFixtures
-                ? "Loading fixture details..."
-                : "Fixture details will appear here once you select a match."}
+                ? "Loading match details..."
+                : "Match details will appear here once you select a match."}
           </p>
           <p className="mt-3 text-xs leading-5 text-text-muted">
             {quantity > 0

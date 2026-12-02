@@ -25,7 +25,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
   if (typeof token !== "string" || token.length === 0) {
     res
       .status(401)
-      .json({ message: "Please sign in to continue your experience." })
+      .json({ message: "Please sign in to access your account." })
     return
   }
 
@@ -65,7 +65,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     if (!user) {
       res
         .status(401)
-        .json({ message: "Please sign in to continue your experience." })
+        .json({ message: "Please sign in to access your account." })
       return
     }
     const tokenAuthVersion =
@@ -86,7 +86,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     ) {
       res.status(403).json({
         message:
-          "Your administrator access request is currently under review. We will welcome you in once it has been approved.",
+          "Your administrator access request is under review. You can sign in once it has been approved.",
       })
       return
     }
@@ -108,7 +108,7 @@ export const requireAdmin: RequestHandler = (req, res, next) => {
     res.status(req.auth ? 403 : 401).json({
       message: req.auth
         ? "Administrator privileges are required to access this area."
-        : "Please sign in to continue your experience.",
+        : "Please sign in to access your account.",
     })
     return
   }

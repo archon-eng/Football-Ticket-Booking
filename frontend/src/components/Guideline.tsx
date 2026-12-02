@@ -4,7 +4,7 @@ import matchdayImage from "../assets/football_on_pitch.jpg"
 const steps = [
   [
     "01",
-    "Select your fixture",
+    "Choose a match",
     "Explore the schedule and choose a matchday worth anticipating.",
   ],
   [
@@ -32,7 +32,7 @@ export default function Guideline() {
           </h1>
         </div>
         <p className="max-w-xl text-base leading-7 text-text-muted">
-          Browse the fixture schedule, explore remarkable venues, and select
+          Browse the match schedule, explore remarkable stadiums, and select
           your place in the stands at your own pace.
         </p>
       </header>
@@ -61,12 +61,12 @@ export default function Guideline() {
         <figure className="luxury-card relative aspect-4/3 overflow-hidden">
           <img
             src={matchdayImage}
-            alt="The football pitch prepared for matchday"
+            alt="The soccer field prepared for matchday"
             loading="lazy"
             className="h-full w-full object-cover"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/90 to-transparent px-5 pb-5 pt-14 text-xs uppercase tracking-[0.16em] text-beige">
-            Some occasions deserve to be experienced in person.
+            Some matches deserve to be experienced in person.
           </figcaption>
         </figure>
       </section>
@@ -76,7 +76,7 @@ export default function Guideline() {
           to="/fixtures"
           className="luxury-button luxury-button-primary"
         >
-          Explore fixtures
+          Explore matches
         </Link>
         <Link
           to="/faq"

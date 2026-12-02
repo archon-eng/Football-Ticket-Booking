@@ -42,7 +42,7 @@ export default function NavBar() {
               THE MATCHDAY
             </span>
             <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.2em] text-muted">
-              Ticket house
+              Matchday reservations
             </span>
           </span>
         </NavLink>
@@ -55,10 +55,10 @@ export default function NavBar() {
             Discover
           </NavLink>
           <NavLink to="/venues" className={navClass}>
-            Venues
+            Stadiums
           </NavLink>
           <NavLink to="/fixtures" className={navClass}>
-            Fixtures
+            Matches
           </NavLink>
           <NavLink to="/guideline" className={`${navClass} hidden md:block`}>
             The experience
@@ -98,7 +98,7 @@ export default function NavBar() {
                       to="/admin/fixtures"
                       className="block rounded-lg px-3 py-2 text-sm text-beige transition-colors hover:bg-surface-elevated focus-visible:bg-surface-elevated"
                     >
-                      Manage fixtures
+                      Manage matches
                     </NavLink>
                   )}
                   <button

@@ -7,7 +7,7 @@ const clientErrorMessages: Record<number, string> = {
   404: "The requested resource could not be found.",
   409: "Your request could not be completed because it conflicts with the current state. Please review your details and try again.",
   413: "The submitted request exceeds the permitted size. Please refine your submission and try again.",
-  429: "Too many requests were received. Please wait a moment and try again.",
+  429: "Too many requests. Please wait a moment and try again.",
 }
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
@@ -30,7 +30,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   if (status >= 500) {
     res.status(status).json({
       message:
-        "We were unable to complete your request at this time. Please try again shortly.",
+        "We could not complete your request. Please try again shortly.",
     })
     return
   }

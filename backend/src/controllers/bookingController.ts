@@ -12,15 +12,15 @@ const CATEGORY_PRICES: Record<BookingCategory, number> = {
 
 const bookingSchema = z.object({
   fixtureId: z.string().refine((value) => Types.ObjectId.isValid(value), {
-    message: "The selected fixture reference is invalid.",
+    message: "The selected match is invalid.",
   }),
   category: z.enum(["pitch-side", "lower-tier", "upper-tier"]),
   seats: z
-    .array(z.string().regex(/^[A-E][1-8]$/, "Please select a valid seat."))
-    .min(1)
-    .max(6)
+    .array(z.string().regex(/^[A-E][1-8]$/, "Select a valid seat."))
+    .min(1, { message: "Select at least one seat." })
+    .max(6, { message: "You may reserve up to six seats per match." })
     .refine((seats) => new Set(seats).size === seats.length, {
-      message: "Please select each seat only once.",
+      message: "Select each seat only once.",
     }),
 })
 
@@ -29,14 +29,14 @@ export const getFixtureSeats = async (req: Request, res: Response) => {
   if (typeof fixtureId !== "string" || !Types.ObjectId.isValid(fixtureId)) {
     return res
       .status(400)
-      .json({ message: "The selected fixture reference is invalid." })
+      .json({ message: "The selected match is invalid." })
   }
 
   const fixture = await Fixture.findById(fixtureId).select("soldSeats")
   if (!fixture) {
     return res
       .status(404)
-      .json({ message: "We could not locate the requested fixture." })
+      .json({ message: "We could not find the requested match." })
   }
 
   return res.status(200).json({ occupiedSeats: fixture.soldSeats })
@@ -46,7 +46,7 @@ export const createBooking = async (req: Request, res: Response) => {
   if (!req.auth?.userId) {
     return res
       .status(401)
-      .json({ message: "Please sign in to continue your experience." })
+      .json({ message: "Please sign in to reserve seats." })
   }
 
   const result = bookingSchema.safeParse(req.body)
@@ -69,8 +69,8 @@ export const createBooking = async (req: Request, res: Response) => {
       const exists = await Fixture.exists({ _id: fixtureId })
       return res.status(exists ? 409 : 404).json({
         message: exists
-          ?           "One or more selected seats are no longer available. Please select different seats."
-          : "We could not locate the requested fixture.",
+          ? "One or more selected seats have just been reserved by another guest. Please choose different seats."
+          : "We could not find the requested match.",
       })
     }
 
@@ -108,7 +108,7 @@ export const createBooking = async (req: Request, res: Response) => {
     console.error("Booking creation error:", error)
     return res.status(500).json({
       message:
-        "We were unable to complete your reservation at this time. Please try again shortly.",
+        "We could not complete your reservation. Please try again shortly.",
     })
   }
 }

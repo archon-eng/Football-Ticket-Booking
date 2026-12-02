@@ -8,10 +8,10 @@ export default function PaymentCancel() {
           Your reservation was not completed
         </h1>
         <p className="mt-3 text-sm text-text-muted">
-          Return to the fixture schedule to select your seats again.
+          Return to the match schedule to select your seats again.
         </p>
         <Link to="/fixtures" className="luxury-button luxury-button-primary mt-7">
-          Explore fixtures
+          Explore matches
         </Link>
       </section>
     </div>

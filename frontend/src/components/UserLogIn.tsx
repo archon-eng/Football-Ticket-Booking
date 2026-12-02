@@ -88,13 +88,13 @@ export default function UserLogIn() {
           <div className="absolute -right-10 top-1/3 h-40 w-40 rounded-full bg-champagne/10 blur-3xl" />
           <div className="relative">
             <span className="inline-flex rounded-full border border-champagne/30 bg-background/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-champagne backdrop-blur-md">
-              User account
+              Guest account
             </span>
             <h1 className="mt-6 max-w-md font-display text-4xl font-semibold leading-tight tracking-normal text-beige sm:text-5xl">
               Welcome back. Your next matchday awaits.
             </h1>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-              Sign in to explore fixtures and plan your next matchday.
+              Sign in to explore upcoming matches and plan your next matchday.
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function UserLogIn() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                User account
+                Guest account
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold tracking-normal text-beige">
                 Sign in to your account
