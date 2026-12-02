@@ -103,13 +103,13 @@ export default function BookingForm() {
             ).filter((seat): seat is string => typeof seat === "string"),
           })
         } else {
-          setSeatError("Seat availability couldn't be loaded.")
+          setSeatError("Seat availability could not be loaded.")
         }
       })
       .catch((error) => {
         if (!controller.signal.aborted) {
           console.error("Seat availability request failed:", error)
-          setSeatError("Seat availability couldn't be refreshed.")
+          setSeatError("Seat availability could not be refreshed.")
         }
       })
 
@@ -122,13 +122,13 @@ export default function BookingForm() {
     setSeatError("")
 
     if (!selectedFixtureOption) {
-      setReviewMessage("Please select a fixture before booking.")
+      setReviewMessage("Please choose a fixture to continue.")
       return
     }
 
     if (quantity === 0) {
       setReviewMessage(
-        "Select at least one available seat to review your estimate.",
+        "Select at least one available seat to continue with your reservation.",
       )
       return
     }
@@ -158,7 +158,7 @@ export default function BookingForm() {
         setReviewMessage(
           typeof record?.message === "string"
             ? record.message
-            : "We couldn't complete your booking. Please try again.",
+            : "We could not complete your reservation. Please try again.",
         )
         return
       }
@@ -168,7 +168,7 @@ export default function BookingForm() {
     } catch (error) {
       console.error("Booking request failed:", error)
       setReviewMessage(
-        "We couldn't complete your booking. Please check your connection and try again.",
+        "We could not complete your reservation. Please check your connection and try again.",
       )
     } finally {
       setSubmitting(false)
@@ -307,7 +307,9 @@ export default function BookingForm() {
               disabled={!selectedFixtureOption || submitting}
               className="luxury-button luxury-button-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting ? "Confirming..." : "Confirm booking"}{" "}
+              {submitting
+                ? "Confirming reservation..."
+                : "Confirm reservation"}{" "}
               <span aria-hidden="true">↗</span>
             </button>
             {reviewMessage && (
@@ -320,7 +322,7 @@ export default function BookingForm() {
 
         <aside className="luxury-card h-fit p-6 sm:p-8 lg:sticky lg:top-28">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-            Your estimate
+            Reservation summary
           </p>
           <h2 className="mt-4 font-display text-2xl font-semibold tracking-normal text-beige">
             {selectedFixtureOption
@@ -351,15 +353,15 @@ export default function BookingForm() {
               </dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-border pt-4 text-base font-semibold">
-              <dt className="text-beige">Estimated total</dt>
+              <dt className="text-beige">Reservation total</dt>
               <dd className="tabular-nums text-champagne">
                 {formatPrice(totalCents)}
               </dd>
             </div>
           </dl>
           <p className="mt-5 text-xs leading-5 text-text-muted">
-            Ticket costs only; no additional fees are added. Confirming this
-            booking reserves the selected seats for your account.
+            No payment is collected at this time. Confirming this reservation
+            holds the selected seats for your account.
           </p>
         </aside>
       </div>

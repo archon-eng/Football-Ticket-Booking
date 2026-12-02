@@ -4,6 +4,8 @@ import {
   getMe,
   logIn,
   logOut,
+  requestPasswordReset,
+  completePasswordReset,
   reviewAdminApproval,
   signUp,
   updateProfile,
@@ -25,6 +27,8 @@ const router = Router()
 router.post("/signup", signUp)
 router.post("/login", logIn)
 router.post("/logout", logOut)
+router.post("/password-reset/request", requestPasswordReset)
+router.post("/password-reset/:token", completePasswordReset)
 router.get("/me", authenticate, getMe)
 router.get("/verify-admin/:token", reviewAdminApproval)
 router.post("/verify-admin/:token", completeAdminApproval)

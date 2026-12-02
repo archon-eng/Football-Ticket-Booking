@@ -60,12 +60,23 @@ export const authenticate: RequestHandler = async (req, res, next) => {
 
   try {
     const user = await User.findById(payload.userId).select(
-      "username email role +adminApproved",
+      "username email role authVersion +adminApproved",
     )
     if (!user) {
       res
         .status(401)
         .json({ message: "Please sign in to continue your experience." })
+      return
+    }
+    const tokenAuthVersion =
+      typeof payload.authVersion === "number" &&
+      Number.isInteger(payload.authVersion)
+        ? payload.authVersion
+        : 0
+    if (tokenAuthVersion !== (user.authVersion ?? 0)) {
+      res.status(401).json({
+        message: "Your session has expired. Please sign in with your new password.",
+      })
       return
     }
     if (

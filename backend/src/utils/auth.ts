@@ -30,8 +30,12 @@ export const getJwtSecret = () => {
   return secret
 }
 
-export const createAuthToken = (userId: string, role: UserRole) =>
-  jwt.sign({ userId, role }, getJwtSecret(), {
+export const createAuthToken = (
+  userId: string,
+  role: UserRole,
+  authVersion = 0,
+) =>
+  jwt.sign({ userId, role, authVersion }, getJwtSecret(), {
     expiresIn: AUTH_TOKEN_TTL_SECONDS,
     algorithm: "HS256",
   })

@@ -11,6 +11,9 @@ export interface IUser extends Document {
   adminApproved?: boolean
   adminApprovalTokenHash?: string
   adminApprovalExpiresAt?: Date
+  passwordResetTokenHash?: string
+  passwordResetExpiresAt?: Date
+  authVersion: number
   createdAt: Date
   updatedAt: Date
 }
@@ -30,6 +33,9 @@ const userSchema = new Schema<IUser>(
     adminApproved: { type: Boolean, select: false },
     adminApprovalTokenHash: { type: String, select: false },
     adminApprovalExpiresAt: { type: Date, select: false },
+    passwordResetTokenHash: { type: String, select: false },
+    passwordResetExpiresAt: { type: Date, select: false },
+    authVersion: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true },
 )

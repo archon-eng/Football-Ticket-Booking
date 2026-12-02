@@ -1,0 +1,194 @@
+import { useState, type SubmitEvent } from "react"
+import { Link, useParams } from "react-router-dom"
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+const getMessage = (value: unknown, fallback: string) =>
+  isRecord(value) && typeof value.message === "string"
+    ? value.message
+    : fallback
+
+export default function PasswordReset() {
+  const { token } = useParams()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [message, setMessage] = useState("")
+  const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
+  const [requestSent, setRequestSent] = useState(false)
+  const [passwordUpdated, setPasswordUpdated] = useState(false)
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setMessage("")
+    setError("")
+
+    if (token && password !== confirmPassword) {
+      setError("The passwords do not match. Please review both entries.")
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const response = await fetch(
+        token
+          ? `/api/auth/password-reset/${encodeURIComponent(token)}`
+          : "/api/auth/password-reset/request",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(
+            token ? { password } : { email: email.trim() },
+          ),
+        },
+      )
+      const data: unknown = await response.json()
+
+      if (!response.ok) {
+        setError(
+          getMessage(
+            data,
+            "We could not complete your request. Please try again.",
+          ),
+        )
+        return
+      }
+
+      if (token) {
+        setPasswordUpdated(true)
+        setMessage("Your password has been updated securely.")
+      } else {
+        setRequestSent(true)
+        setMessage(
+          "If an account is registered with that address, a secure reset link will be sent shortly.",
+        )
+      }
+    } catch (requestError) {
+      console.error("Password-reset request failed:", requestError)
+      setError(
+        "We could not reach guest services. Please try again in a moment.",
+      )
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 lg:py-20">
+      <section className="luxury-card mx-auto max-w-xl p-6 sm:p-9">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
+          Account security
+        </p>
+        <h1 className="mt-4 font-display text-3xl font-semibold text-beige sm:text-4xl">
+          {token ? "Choose a new password." : "Restore account access."}
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-text-muted">
+          {token
+            ? "Create a new password to secure your account and continue."
+            : "Enter your account email address. We will send a secure reset link if an account is registered with that address."}
+        </p>
+
+        {!requestSent && !passwordUpdated && (
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            {token ? (
+              <>
+                <div>
+                  <label
+                    htmlFor="reset-password"
+                    className="mb-2 block text-sm font-medium text-text-secondary"
+                  >
+                    New password
+                  </label>
+                  <input
+                    id="reset-password"
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    required
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-beige outline-none transition focus:border-champagne focus:ring-4 focus:ring-champagne/15"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="reset-password-confirm"
+                    className="mb-2 block text-sm font-medium text-text-secondary"
+                  >
+                    Confirm new password
+                  </label>
+                  <input
+                    id="reset-password-confirm"
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    required
+                    value={confirmPassword}
+                    onChange={(event) =>
+                      setConfirmPassword(event.target.value)
+                    }
+                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-beige outline-none transition focus:border-champagne focus:ring-4 focus:ring-champagne/15"
+                  />
+                </div>
+              </>
+            ) : (
+              <div>
+                <label
+                  htmlFor="reset-email"
+                  className="mb-2 block text-sm font-medium text-text-secondary"
+                >
+                  Email address
+                </label>
+                <input
+                  id="reset-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-beige outline-none transition focus:border-champagne focus:ring-4 focus:ring-champagne/15"
+                />
+              </div>
+            )}
+
+            {error && (
+              <p className="text-sm text-champagne" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="luxury-button luxury-button-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting
+                ? "Processing request..."
+                : token
+                  ? "Update password"
+                  : "Send reset link"}
+            </button>
+          </form>
+        )}
+
+        {(requestSent || passwordUpdated) && (
+          <p className="mt-7 text-sm leading-6 text-text-secondary" role="status">
+            {message}
+          </p>
+        )}
+
+        <Link
+          to="/login"
+          className="mt-7 inline-flex text-sm font-semibold text-champagne transition-colors hover:text-beige"
+        >
+          Return to sign in
+        </Link>
+      </section>
+    </div>
+  )
+}

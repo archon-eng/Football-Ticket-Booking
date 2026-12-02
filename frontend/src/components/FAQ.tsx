@@ -19,18 +19,13 @@ const questions = [
   {
     question: "Is payment collected online?",
     answer:
-      "No. The current flow records a seat reservation but does not process payments. A payment provider must be integrated before selling tickets.",
+      "No. The current reservation service does not collect payment. A secure payment provider must be integrated before tickets can be sold.",
   },
   {
     question: "Do I need an account to explore?",
     answer:
       "No. You can explore venues and fixtures without signing in. Accounts are available for users and venue administrators.",
   },
-  // {
-  //   question: "Does the estimate include real payment options?",
-  //   answer:
-  //     "Yes, original payment system is integrated and real credit or debit card can be used for payment.",
-  // },
 ]
 
 export default function FAQ() {

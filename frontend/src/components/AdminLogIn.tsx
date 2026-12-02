@@ -159,6 +159,14 @@ export default function AdminLogIn() {
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-beige outline-none transition placeholder:text-muted focus:border-champagne focus:ring-4 focus:ring-champagne/15"
               />
             </div>
+            <div className="-mt-2 text-right">
+              <NavLink
+                to="/forgot-password"
+                className="text-sm font-medium text-champagne hover:text-beige hover:underline"
+              >
+                Reset password
+              </NavLink>
+            </div>
 
             <button
               type="submit"

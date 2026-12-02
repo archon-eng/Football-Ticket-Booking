@@ -149,3 +149,45 @@ export const sendAdminApprovalEmail = async (
     html: htmlContent,
   })
 }
+
+export const sendPasswordResetEmail = async (
+  userEmail: string,
+  resetToken: string,
+): Promise<void> => {
+  const emailSender = getRequiredEnv("EMAIL_SENDER")
+  const emailSenderPassword = getRequiredEnv("EMAIL_SENDER_PASSWORD")
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: emailSender,
+      pass: emailSenderPassword,
+    },
+  })
+
+  const baseUrl = getRequiredEnv("CLIENT_URL").replace(/\/+$/, "")
+  const resetUrl = `${baseUrl}/reset-password/${encodeURIComponent(resetToken)}`
+  const safeResetUrl = escapeHtml(resetUrl)
+
+  await transporter.sendMail({
+    from: `"The Matchday | Guest Services" <${emailSender}>`,
+    to: userEmail,
+    subject: "Secure Password Reset | The Matchday",
+    html: `
+      <!doctype html>
+      <html lang="en">
+        <body style="margin:0;padding:40px 20px;background:#11100e;color:#f2ebdd;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+          <main style="max-width:600px;margin:0 auto;padding:36px;background:#1b1915;border:1px solid rgba(242,235,221,.14);border-radius:20px;">
+            <p style="margin:0;color:#d6c19b;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;">The Matchday · Guest Services</p>
+            <h1 style="margin:24px 0 12px;font-family:Manrope,Inter,sans-serif;font-size:28px;font-weight:600;">Reset your password</h1>
+            <p style="color:#c9c0b1;font-size:15px;line-height:1.7;">We received a request to update the password for your account. Use the secure link below within one hour. If you did not request this change, you may disregard this message.</p>
+            <p style="margin:28px 0;">
+              <a href="${safeResetUrl}" style="display:inline-block;padding:14px 22px;border-radius:999px;background:#d6c19b;color:#11100e;font-size:14px;font-weight:700;text-decoration:none;">Reset password</a>
+            </p>
+            <p style="color:#8f8576;font-size:12px;line-height:1.6;">For your protection, this link can be used only once and expires in one hour.</p>
+          </main>
+        </body>
+      </html>
+    `,
+  })
+}

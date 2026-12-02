@@ -69,7 +69,7 @@ export const createBooking = async (req: Request, res: Response) => {
       const exists = await Fixture.exists({ _id: fixtureId })
       return res.status(exists ? 409 : 404).json({
         message: exists
-          ? "One or more selected seats have already been booked. Please choose different seats."
+          ?           "One or more selected seats are no longer available. Please select different seats."
           : "We could not locate the requested fixture.",
       })
     }
@@ -108,7 +108,7 @@ export const createBooking = async (req: Request, res: Response) => {
     console.error("Booking creation error:", error)
     return res.status(500).json({
       message:
-        "We were unable to complete your booking at this time. Please try again shortly.",
+        "We were unable to complete your reservation at this time. Please try again shortly.",
     })
   }
 }

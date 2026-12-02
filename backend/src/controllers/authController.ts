@@ -1,4 +1,5 @@
 import type { Request, Response } from "express"
+import { createHash, randomBytes } from "node:crypto"
 import { z } from "zod"
 import { User, type IUser } from "../models/User.js"
 import {
@@ -10,7 +11,10 @@ import {
   isPrivilegedAdminEmail,
   setAuthCookie,
 } from "../utils/auth.js"
-import { sendAdminApprovalEmail } from "../utils/sendMail.js"
+import {
+  sendAdminApprovalEmail,
+  sendPasswordResetEmail,
+} from "../utils/sendMail.js"
 import { hashPassword, verifyPassword } from "../utils/password.js"
 
 const emailSchema = z
@@ -40,6 +44,18 @@ const logInSchema = z.object({
     .min(1, { message: "Please enter your password." })
     .max(128, { message: "Please enter a valid password." }),
   role: z.enum(["user", "admin"]),
+})
+
+const passwordResetRequestSchema = z.object({ email: emailSchema })
+const passwordResetSchema = z.object({
+  password: z
+    .string()
+    .min(8, {
+      message: "Your password must contain at least eight characters.",
+    })
+    .max(128, {
+      message: "Your password must not exceed 128 characters.",
+    }),
 })
 
 const profileUpdateSchema = z.strictObject({
@@ -180,7 +196,14 @@ export const signUp = async (req: Request, res: Response) => {
           role,
           adminApproved: true,
         })
-        setAuthCookie(res, createAuthToken(user._id.toString(), user.role))
+        setAuthCookie(
+          res,
+          createAuthToken(
+            user._id.toString(),
+            user.role,
+            user.authVersion ?? 0,
+          ),
+        )
         return res.status(201).json({ user: publicUser(user) })
       }
 
@@ -217,7 +240,10 @@ export const signUp = async (req: Request, res: Response) => {
       passwordHash,
       role,
     })
-    setAuthCookie(res, createAuthToken(user._id.toString(), user.role))
+    setAuthCookie(
+      res,
+      createAuthToken(user._id.toString(), user.role, user.authVersion ?? 0),
+    )
     return res.status(201).json({ user: publicUser(user) })
   } catch (error) {
     if (isDuplicateKeyError(error)) {
@@ -311,7 +337,10 @@ export const logIn = async (req: Request, res: Response) => {
       })
     }
 
-    setAuthCookie(res, createAuthToken(user._id.toString(), user.role))
+    setAuthCookie(
+      res,
+      createAuthToken(user._id.toString(), user.role, user.authVersion ?? 0),
+    )
     return res.status(200).json({ user: publicUser(user) })
   } catch (error) {
     console.error("LogIn Error:", error)
@@ -327,6 +356,128 @@ export const logOut = (_req: Request, res: Response) => {
   return res
     .status(200)
     .json({ message: "You have been signed out successfully." })
+}
+
+export const requestPasswordReset = async (req: Request, res: Response) => {
+  const result = passwordResetRequestSchema.safeParse(req.body)
+  if (!result.success) {
+    return res.status(400).json({ errors: getAuthValidationErrors(result.error) })
+  }
+
+  try {
+    const now = new Date()
+    const token = randomBytes(32).toString("hex")
+    const tokenHash = createHash("sha256").update(token).digest("hex")
+    const user = await User.findOneAndUpdate(
+      {
+        email: result.data.email,
+        $or: [
+          { passwordResetExpiresAt: { $exists: false } },
+          { passwordResetExpiresAt: { $lte: now } },
+        ],
+      },
+      {
+        $set: {
+          passwordResetTokenHash: tokenHash,
+          passwordResetExpiresAt: new Date(now.getTime() + 60 * 60 * 1000),
+        },
+      },
+      { new: true },
+    ).select("email")
+
+    if (user) {
+      try {
+        await sendPasswordResetEmail(user.email, token)
+      } catch (error) {
+        console.error("Password-reset email could not be sent:", error)
+        await User.updateOne(
+          { _id: user._id, passwordResetTokenHash: tokenHash },
+          {
+            $unset: {
+              passwordResetTokenHash: 1,
+              passwordResetExpiresAt: 1,
+            },
+          },
+        )
+      }
+    }
+
+    return res.status(200).json({
+      message:
+        "If an account is registered with that address, a secure password-reset link will be sent shortly.",
+    })
+  } catch (error) {
+    console.error("Password-reset request failed:", error)
+    return res.status(500).json({
+      message:
+        "We could not process your password-reset request at this time. Please try again shortly.",
+    })
+  }
+}
+
+export const completePasswordReset = async (req: Request, res: Response) => {
+  const token = req.params.token
+  const result = passwordResetSchema.safeParse(req.body)
+  if (
+    typeof token !== "string" ||
+    !/^[a-f\d]{64}$/i.test(token) ||
+    !result.success
+  ) {
+    return res.status(400).json({
+      message: "The password-reset request is invalid or incomplete.",
+      ...(result.success
+        ? {}
+        : { errors: getAuthValidationErrors(result.error) }),
+    })
+  }
+
+  const tokenHash = createHash("sha256").update(token).digest("hex")
+  const resetQuery = {
+    passwordResetTokenHash: tokenHash,
+    passwordResetExpiresAt: { $gt: new Date() },
+  }
+
+  try {
+    const resetRequestExists = await User.exists(resetQuery)
+    if (!resetRequestExists) {
+      return res.status(410).json({
+        message:
+          "This password-reset link has expired or has already been used. Request a new link to continue.",
+      })
+    }
+
+    const passwordHash = await hashPassword(result.data.password)
+    const user = await User.findOneAndUpdate(
+      resetQuery,
+      {
+        $set: { passwordHash },
+        $inc: { authVersion: 1 },
+        $unset: {
+          passwordResetTokenHash: 1,
+          passwordResetExpiresAt: 1,
+        },
+      },
+      { new: true, runValidators: true },
+    )
+
+    if (!user) {
+      return res.status(410).json({
+        message:
+          "This password-reset link has expired or has already been used. Request a new link to continue.",
+      })
+    }
+
+    return res.status(200).json({
+      message:
+        "Your password has been updated securely. You may now sign in with your new password.",
+    })
+  } catch (error) {
+    console.error("Password-reset completion failed:", error)
+    return res.status(500).json({
+      message:
+        "We could not update your password at this time. Please request a new reset link and try again.",
+    })
+  }
 }
 
 export const getMe = (req: Request, res: Response) => {

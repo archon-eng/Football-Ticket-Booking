@@ -17,6 +17,7 @@ import Venues from "./components/Venues"
 import { useAuth, type User } from "./context/AuthContext"
 import PaymentSuccess from "./components/PaymentSuccess"
 import PaymentCancel from "./components/PaymentCancel"
+import PasswordReset from "./components/PasswordReset"
 
 function Layout() {
   return (
@@ -102,6 +103,8 @@ function App() {
           <Route path="booking" element={<Navigate to="/venues" replace />} />
           <Route path="guideline" element={<Guidline />} />
           <Route path="faq" element={<FAQ />} />
+          <Route path="forgot-password" element={<PasswordReset />} />
+          <Route path="reset-password/:token" element={<PasswordReset />} />
           <Route element={<RequireUser />}>
             <Route path="profile" element={<Profile />} />
             <Route path="booking/form" element={<BookingForm />} />

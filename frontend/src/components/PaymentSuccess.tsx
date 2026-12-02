@@ -31,8 +31,8 @@ export default function PaymentSuccess() {
             Reservation details unavailable
           </h1>
           <p className="mt-3 text-sm text-text-muted">
-            We couldn't find reservation details for this page. Start from the
-            fixture list to make a reservation.
+            We could not locate reservation details for this page. Begin with
+            the fixture list to create a reservation.
           </p>
           <Link
             to="/fixtures"
@@ -52,7 +52,7 @@ export default function PaymentSuccess() {
           Reservation confirmed
         </p>
         <h1 className="mt-4 font-display text-4xl font-semibold text-beige">
-          Your seats are reserved.
+          Your seats have been reserved.
         </h1>
         {fixture && (
           <p className="mt-4 text-base text-text-secondary">
