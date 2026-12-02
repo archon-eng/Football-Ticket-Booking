@@ -17,6 +17,11 @@ const questions = [
       "No. Seat selection is held only when you confirm the booking. Confirmed seats are removed from availability for later visitors.",
   },
   {
+    question: "Is payment collected online?",
+    answer:
+      "No. The current flow records a seat reservation but does not process payments. A payment provider must be integrated before selling tickets.",
+  },
+  {
     question: "Do I need an account to explore?",
     answer:
       "No. You can explore venues and fixtures without signing in. Accounts are available for users and venue administrators.",

@@ -22,15 +22,23 @@ const emailSchema = z
 const signUpSchema = z.object({
   username: z.string().trim().max(64),
   email: emailSchema,
-  password: z.string().min(8, {
-    message: "Your password must contain at least eight characters.",
-  }),
+  password: z
+    .string()
+    .min(8, {
+      message: "Your password must contain at least eight characters.",
+    })
+    .max(128, {
+      message: "Your password must not exceed 128 characters.",
+    }),
   role: z.enum(["user", "admin"]),
 })
 
 const logInSchema = z.object({
   email: emailSchema,
-  password: z.string().min(1, { message: "Please enter your password." }),
+  password: z
+    .string()
+    .min(1, { message: "Please enter your password." })
+    .max(128, { message: "Please enter a valid password." }),
   role: z.enum(["user", "admin"]),
 })
 

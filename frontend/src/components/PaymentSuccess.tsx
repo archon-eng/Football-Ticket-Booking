@@ -23,11 +23,33 @@ export default function PaymentSuccess() {
   const fixture = state?.fixture
   const total = booking?.totalCents
 
+  if (!booking) {
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
+        <section className="luxury-card p-7 text-center sm:p-10">
+          <h1 className="font-display text-3xl font-semibold text-beige">
+            Reservation details unavailable
+          </h1>
+          <p className="mt-3 text-sm text-text-muted">
+            We couldn't find reservation details for this page. Start from the
+            fixture list to make a reservation.
+          </p>
+          <Link
+            to="/fixtures"
+            className="luxury-button luxury-button-primary mt-7"
+          >
+            View fixtures
+          </Link>
+        </section>
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
       <section className="luxury-card p-7 text-center sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
-          Booking confirmed
+          Reservation confirmed
         </p>
         <h1 className="mt-4 font-display text-4xl font-semibold text-beige">
           Your seats are reserved.

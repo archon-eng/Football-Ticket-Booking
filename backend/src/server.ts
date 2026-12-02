@@ -24,7 +24,7 @@ export const io = new Server(server, {
   },
 })
 
-app.use(express.json())
+app.use(express.json({ limit: "16kb" }))
 app.use(express.urlencoded({ extended: false }))
 app.use(cookieParser())
 app.use(
