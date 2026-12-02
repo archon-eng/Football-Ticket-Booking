@@ -38,7 +38,7 @@ export default function UserLogIn() {
         } else {
           setServerError(
             data.message ||
-              "We were unable to verify your credentials. Please review your details and try again.",
+              "We could not verify those sign-in details. Please check your information and try again.",
           )
         }
         return
@@ -47,7 +47,7 @@ export default function UserLogIn() {
       if (res.status === 202) {
         setServerNotice(
           data.message ||
-            "Your request has been received and is currently being processed.",
+            "Your request has been received and is under review.",
         )
         return
       }
@@ -55,7 +55,7 @@ export default function UserLogIn() {
       if (!data.user) {
         setServerError(
           data.message ||
-            "We were unable to confirm your sign-in details. Please try again.",
+            "We could not confirm your sign-in details. Please try again.",
         )
         return
       }
@@ -64,7 +64,7 @@ export default function UserLogIn() {
         setUser(validateUserCredentials(data.user))
       } catch {
         setServerError(
-          "We were unable to confirm your account details. Please try again.",
+          "We could not confirm your account details. Please try again.",
         )
         return
       }
@@ -72,7 +72,7 @@ export default function UserLogIn() {
       navigate("/dashboard")
     } catch {
       setServerError(
-        "We were unable to complete your sign-in at this time. Please try again shortly.",
+        "We could not complete your sign-in. Please try again shortly.",
       )
     } finally {
       setSubmitting(false)
@@ -91,10 +91,10 @@ export default function UserLogIn() {
               User account
             </span>
             <h1 className="mt-6 max-w-md font-display text-4xl font-semibold leading-tight tracking-normal text-beige sm:text-5xl">
-              Welcome back to matchday.
+              Welcome back. Your next matchday awaits.
             </h1>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-              Sign in to browse fixtures and continue planning your next matchday.
+              Sign in to explore fixtures and plan your next matchday.
             </p>
           </div>
         </div>
@@ -113,12 +113,12 @@ export default function UserLogIn() {
               to="/login"
               className="shrink-0 rounded-lg px-2 py-1 text-sm font-semibold text-muted transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             >
-              ← Back
+              ← Back to account selection
             </NavLink>
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Use the email address associated with your account.
+            Sign in with the email address associated with your account.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -164,7 +164,7 @@ export default function UserLogIn() {
                 to="/forgot-password"
                 className="text-sm font-medium text-champagne hover:text-beige hover:underline"
               >
-                Reset password
+                Forgot your password?
               </NavLink>
             </div>
 
@@ -209,7 +209,7 @@ export default function UserLogIn() {
 
           <div className="mt-6 text-center text-sm text-muted">
             <p className="flex items-center justify-center gap-1.5">
-              <span>Not registered?</span>
+              <span>New to The Matchday?</span>
               <NavLink
                 to="/signup/user_signup"
                 className="font-semibold text-champagne hover:text-beige hover:underline"

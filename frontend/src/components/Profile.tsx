@@ -54,7 +54,7 @@ export default function Profile() {
         setServerError(
           isRecord(data) && typeof data.message === "string"
             ? data.message
-            : "We couldn't update your profile. Please try again.",
+            : "We could not update your account details. Please try again.",
         )
         setShowConfirm(false)
         return
@@ -68,11 +68,11 @@ export default function Profile() {
       setUser(updatedUser)
       setUsername(updatedUser.username)
       setEmail(updatedUser.email)
-      setSuccess("Your profile has been updated.")
+      setSuccess("Your account details have been updated.")
       setShowConfirm(false)
     } catch (error) {
       console.error("Profile update failed:", error)
-      setServerError("We couldn't update your profile. Please try again shortly.")
+      setServerError("We could not update your account details. Please try again shortly.")
       setShowConfirm(false)
     } finally {
       setSubmitting(false)
@@ -86,10 +86,10 @@ export default function Profile() {
           Account
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-beige">
-          Profile
+          Your profile
         </h1>
         <p className="mt-3 text-sm leading-6 text-text-muted">
-          Update the name and email address associated with your account.
+          Keep the name and email address associated with your account up to date.
         </p>
 
         <form
@@ -159,14 +159,14 @@ export default function Profile() {
             disabled={submitting}
             className="luxury-button luxury-button-primary px-5 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {submitting ? "Saving..." : "Save profile"}
+            {submitting ? "Saving..." : "Save account details"}
           </button>
         </form>
       </section>
       <ConfirmDialog
         isOpen={showConfirm}
-        prompt="Are you sure you would like to update your profile with these details?"
-        confirmLabel="Update profile"
+        prompt="Would you like to update your account with these details?"
+        confirmLabel="Save account details"
         onCancel={() => {
           if (!submitting) setShowConfirm(false)
         }}

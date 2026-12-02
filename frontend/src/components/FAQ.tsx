@@ -2,29 +2,29 @@ import { Link } from "react-router-dom"
 
 const questions = [
   {
-    question: "How can I explore tickets for a fixture?",
+    question: "How can I explore a fixture?",
     answer:
-      "Browse Fixtures, select a match, and choose Explore seating to review the available tiers and estimate.",
+      "Browse the fixture collection, select a match, and choose Explore seating to review available tiers and reservation pricing.",
   },
   {
-    question: "Can I choose a seating tier?",
+    question: "Can I choose my seating tier?",
     answer:
-      "Yes. Pitch-side, lower-tier, and upper-tier options include clear per-ticket pricing, and confirmed bookings reserve the selected seats immediately.",
+      "Yes. Choose from pitch-side, lower-tier, and upper-tier seating, with clear pricing for each seat. Confirming your reservation holds your selected seats.",
   },
   {
-    question: "Is my seat reserved when I review an estimate?",
+    question: "Are seats reserved while I review my selection?",
     answer:
-      "No. Seat selection is held only when you confirm the booking. Confirmed seats are removed from availability for later visitors.",
+      "No. Seats are reserved only after you confirm your selection. Once confirmed, they are no longer available to other guests.",
   },
   {
     question: "Is payment collected online?",
     answer:
-      "No. The current reservation service does not collect payment. A secure payment provider must be integrated before tickets can be sold.",
+      "No. Confirming a reservation holds the selected seats but does not collect payment. Online payment will become available when a secure payment service is introduced.",
   },
   {
     question: "Do I need an account to explore?",
     answer:
-      "No. You can explore venues and fixtures without signing in. Accounts are available for users and venue administrators.",
+      "No. Explore venues and fixtures without signing in. An account is required to reserve seats; administrator accounts are subject to approval.",
   },
 ]
 
@@ -36,10 +36,10 @@ export default function FAQ() {
           Guest services
         </p>
         <h1 className="mt-4 font-display text-4xl font-semibold tracking-normal text-beige sm:text-5xl">
-          A few helpful details.
+          Considered answers for your next matchday.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-text-muted">
-          Straightforward answers to help you plan your next matchday.
+          Find the details you need to plan your next matchday with confidence.
         </p>
       </header>
 
@@ -70,7 +70,7 @@ export default function FAQ() {
 
       <div className="mt-12 flex flex-col justify-between gap-5 border-t border-border pt-7 sm:flex-row sm:items-center">
         <p className="text-sm text-text-muted">
-          Ready to discover your next fixture?
+          Ready to discover your next matchday?
         </p>
         <Link to="/fixtures" className="luxury-button luxury-button-primary">
           Explore fixtures <span aria-hidden="true">↗</span>

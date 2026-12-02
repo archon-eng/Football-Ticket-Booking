@@ -27,8 +27,8 @@ export default function SignUp() {
                 Make matchday yours.
               </h1>
               <p className="mt-6 max-w-sm text-base leading-relaxed text-text-secondary">
-                Explore fixtures, select your preferred seats, and keep
-                your ticket details in one place.
+                Explore fixtures, review available seating, and plan your next
+                matchday.
               </p>
             </div>
             <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted">
@@ -41,13 +41,13 @@ export default function SignUp() {
         <div className="order-2 flex flex-col justify-center bg-background/70 p-7 sm:p-10 md:order-2 lg:p-12">
           <div>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-champagne">
-              Begin your experience
+              Begin your matchday experience
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal text-beige">
               Create your account
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Choose the account that suits how you enjoy matchday.
+              Select the account that best suits your experience.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export default function SignUp() {
                     User account
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    Browse fixtures and plan your matchday
+                    Explore fixtures and plan your next matchday
                   </span>
                 </span>
               </span>
@@ -87,7 +87,7 @@ export default function SignUp() {
                     Venue administration
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    For venue and fixture administration
+                    Manage venue and fixture details
                   </span>
                 </span>
               </span>
@@ -98,7 +98,7 @@ export default function SignUp() {
           </div>
 
           <p className="mt-8 border-t border-border-subtle pt-6 text-center text-sm text-muted">
-            Already part of The Matchday?{" "}
+            Already have an account?{" "}
             <NavLink
               to="/login"
               className="font-semibold text-champagne hover:text-beige hover:underline!"

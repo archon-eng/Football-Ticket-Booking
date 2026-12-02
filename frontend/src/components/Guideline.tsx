@@ -4,22 +4,22 @@ import matchdayImage from "../assets/football_on_pitch.jpg"
 const steps = [
   [
     "01",
-    "Choose a fixture",
-    "Explore listed matches and find the occasion that feels right.",
+    "Select your fixture",
+    "Explore the schedule and choose a matchday worth anticipating.",
   ],
   [
     "02",
-    "Choose your seating tier",
-    "Compare the listed seating options and select your preferred seats.",
+    "Choose your seats",
+    "Review the available seating tiers and select your preferred seats.",
   ],
   [
     "03",
-    "Review your estimate",
-    "See your selection and estimated total before you decide.",
+    "Review your reservation",
+    "Confirm your selection and review its total before proceeding.",
   ],
 ]
 
-export default function Guidline() {
+export default function Guideline() {
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
       <header className="grid gap-8 border-b border-border pb-10 md:grid-cols-[1fr_0.8fr] md:items-end">
@@ -28,11 +28,11 @@ export default function Guidline() {
             The matchday experience
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-normal text-beige sm:text-5xl">
-            From the first choice to matchday.
+            Every detail, considered.
           </h1>
         </div>
         <p className="max-w-xl text-base leading-7 text-text-muted">
-          Explore the fixture list, discover remarkable venues, and consider
+          Browse the fixture schedule, explore remarkable venues, and select
           your place in the stands at your own pace.
         </p>
       </header>
@@ -66,7 +66,7 @@ export default function Guidline() {
             className="h-full w-full object-cover"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/90 to-transparent px-5 pb-5 pt-14 text-xs uppercase tracking-[0.16em] text-beige">
-            Some occasions are better experienced in person.
+            Some occasions deserve to be experienced in person.
           </figcaption>
         </figure>
       </section>

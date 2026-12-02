@@ -28,17 +28,17 @@ export default function PaymentSuccess() {
       <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
         <section className="luxury-card p-7 text-center sm:p-10">
           <h1 className="font-display text-3xl font-semibold text-beige">
-            Reservation details unavailable
+            Reservation details are unavailable
           </h1>
           <p className="mt-3 text-sm text-text-muted">
-            We could not locate reservation details for this page. Begin with
-            the fixture list to create a reservation.
+            We could not locate the reservation details for this page. Start
+            with the fixture schedule to create a reservation.
           </p>
           <Link
             to="/fixtures"
             className="luxury-button luxury-button-primary mt-7"
           >
-            View fixtures
+            Explore fixtures
           </Link>
         </section>
       </div>
@@ -61,19 +61,19 @@ export default function PaymentSuccess() {
         )}
         {booking?.seats && (
           <p className="mt-3 text-sm text-text-muted">
-            Seats: {booking.seats.join(", ")}
+            Selected seats: {booking.seats.join(", ")}
           </p>
         )}
         {typeof total === "number" && (
           <p className="mt-3 text-lg font-semibold text-champagne">
-            ${(total / 100).toFixed(2)} total
+            ${(total / 100).toFixed(2)} estimated total
           </p>
         )}
         <Link
           to="/fixtures"
           className="luxury-button luxury-button-primary mt-8"
         >
-          View fixtures
+          Explore fixtures
         </Link>
       </section>
     </div>

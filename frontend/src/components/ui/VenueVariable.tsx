@@ -33,10 +33,10 @@ const formatFixtureDate = (date: Fixture["date"]) => {
   const parsedDate = new Date(date)
   if (Number.isNaN(parsedDate.getTime())) return date
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("en-US", {
     weekday: "short",
-    day: "numeric",
     month: "short",
+    day: "numeric",
     timeZone: "UTC",
   }).format(parsedDate)
 }
@@ -47,13 +47,13 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
   if (venues.length === 0) {
     return (
       <p className="luxury-card my-8 px-6 py-10 text-sm text-text-muted">
-        No venues are linked to the available fixtures.
+        No venue information is available for the current fixtures.
       </p>
     )
   }
 
   return (
-    <section className="mt-8 space-y-4" aria-label="Venues">
+    <section className="mt-8 space-y-4" aria-label="Featured venues">
       {venues.map((venue) => (
         <article
           key={venue.name.toLowerCase()}

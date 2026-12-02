@@ -5,13 +5,13 @@ export default function PaymentCancel() {
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
       <section className="luxury-card p-7 text-center sm:p-10">
         <h1 className="font-display text-3xl font-semibold text-beige">
-          No booking was made
+          Your reservation was not completed
         </h1>
         <p className="mt-3 text-sm text-text-muted">
-          Return to the fixture list to choose seats again.
+          Return to the fixture schedule to select your seats again.
         </p>
         <Link to="/fixtures" className="luxury-button luxury-button-primary mt-7">
-          Browse fixtures
+          Explore fixtures
         </Link>
       </section>
     </div>

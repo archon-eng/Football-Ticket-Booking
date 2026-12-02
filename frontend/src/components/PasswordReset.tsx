@@ -26,7 +26,7 @@ export default function PasswordReset() {
     setError("")
 
     if (token && password !== confirmPassword) {
-      setError("The passwords do not match. Please review both entries.")
+      setError("The passwords do not match. Please check both entries.")
       return
     }
 
@@ -51,7 +51,7 @@ export default function PasswordReset() {
         setError(
           getMessage(
             data,
-            "We could not complete your request. Please try again.",
+            "We could not complete your request. Please try again shortly.",
           ),
         )
         return
@@ -59,17 +59,17 @@ export default function PasswordReset() {
 
       if (token) {
         setPasswordUpdated(true)
-        setMessage("Your password has been updated securely.")
+        setMessage("Your password has been updated. You may now sign in.")
       } else {
         setRequestSent(true)
         setMessage(
-          "If an account is registered with that address, a secure reset link will be sent shortly.",
+          "If an account is registered with that email address, a secure reset link will arrive shortly.",
         )
       }
     } catch (requestError) {
       console.error("Password-reset request failed:", requestError)
       setError(
-        "We could not reach guest services. Please try again in a moment.",
+        "We could not reach account services. Please try again shortly.",
       )
     } finally {
       setSubmitting(false)
@@ -83,12 +83,12 @@ export default function PasswordReset() {
           Account security
         </p>
         <h1 className="mt-4 font-display text-3xl font-semibold text-beige sm:text-4xl">
-          {token ? "Choose a new password." : "Restore account access."}
+          {token ? "          Create a new password." : "Restore account access."}
         </h1>
         <p className="mt-3 text-sm leading-6 text-text-muted">
           {token
-            ? "Create a new password to secure your account and continue."
-            : "Enter your account email address. We will send a secure reset link if an account is registered with that address."}
+            ? "Choose a new password to secure your account and continue."
+            : "Enter the email address associated with your account. If an account is registered, we will send a secure reset link."}
         </p>
 
         {!requestSent && !passwordUpdated && (
@@ -168,7 +168,7 @@ export default function PasswordReset() {
               className="luxury-button luxury-button-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? "Processing request..."
+                ? "Processing your request..."
                 : token
                   ? "Update password"
                   : "Send reset link"}

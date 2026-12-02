@@ -19,7 +19,7 @@ const formatFixtureDate = (date: string) => {
   const parsedDate = new Date(date)
   if (Number.isNaN(parsedDate.getTime())) return date
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   }).format(parsedDate)
@@ -103,13 +103,13 @@ export default function BookingForm() {
             ).filter((seat): seat is string => typeof seat === "string"),
           })
         } else {
-          setSeatError("Seat availability could not be loaded.")
+          setSeatError("We could not load seat availability.")
         }
       })
       .catch((error) => {
         if (!controller.signal.aborted) {
           console.error("Seat availability request failed:", error)
-          setSeatError("Seat availability could not be refreshed.")
+          setSeatError("We could not refresh seat availability.")
         }
       })
 
@@ -122,7 +122,7 @@ export default function BookingForm() {
     setSeatError("")
 
     if (!selectedFixtureOption) {
-      setReviewMessage("Please choose a fixture to continue.")
+      setReviewMessage("Please select a fixture to continue.")
       return
     }
 
@@ -133,7 +133,7 @@ export default function BookingForm() {
       return
     }
     if (!availabilityIsCurrent) {
-      setSeatError("Please wait for seat availability to load.")
+      setSeatError("Please wait while we confirm seat availability.")
       return
     }
 
@@ -158,7 +158,7 @@ export default function BookingForm() {
         setReviewMessage(
           typeof record?.message === "string"
             ? record.message
-            : "We could not complete your reservation. Please try again.",
+            : "We could not complete your reservation. Please try again shortly.",
         )
         return
       }
@@ -330,14 +330,14 @@ export default function BookingForm() {
               : "Select a fixture"}
           </h2>
           <p className="mt-2 text-sm text-text-muted">
-            {category} · {quantity} {quantity === 1 ? "ticket" : "tickets"}
+            {category} · {quantity}             {quantity === 1 ? "seat" : "seats"}
           </p>
           <p className="mt-3 text-xs leading-5 text-text-muted">
             {selectedFixtureOption
               ? `${selectedFixtureOption.fixture.competition} · ${formatFixtureDate(selectedFixtureOption.fixture.date)} · ${selectedFixtureOption.fixture.time} · ${selectedFixtureOption.fixture.venue}`
               : loadingFixtures
                 ? "Loading fixture details..."
-                : "Fixture details will appear here once a match is selected."}
+                : "Fixture details will appear here once you select a match."}
           </p>
           <p className="mt-3 text-xs leading-5 text-text-muted">
             {quantity > 0
@@ -347,13 +347,13 @@ export default function BookingForm() {
 
           <dl className="mt-8 space-y-4 border-t border-border-subtle pt-5 text-sm">
             <div className="flex justify-between gap-4">
-              <dt className="text-text-muted">Tickets</dt>
+              <dt className="text-text-muted">Seat estimate</dt>
               <dd className="tabular-nums text-beige">
                 {formatPrice(totalCents)}
               </dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-border pt-4 text-base font-semibold">
-              <dt className="text-beige">Reservation total</dt>
+              <dt className="text-beige">Estimated total</dt>
               <dd className="tabular-nums text-champagne">
                 {formatPrice(totalCents)}
               </dd>

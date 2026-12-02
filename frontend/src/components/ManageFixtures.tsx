@@ -52,8 +52,9 @@ const getFixtureDate = (date: string) => {
   const parsedDate = new Date(date)
   return Number.isNaN(parsedDate.getTime())
     ? date
-    : new Intl.DateTimeFormat(undefined, {
+    : new Intl.DateTimeFormat("en-US", {
         dateStyle: "medium",
+        timeZone: "UTC",
       }).format(parsedDate)
 }
 
@@ -100,7 +101,7 @@ export default function ManageFixtures() {
       )
     } catch (error) {
       console.error("Fixture save request failed:", error)
-      setServerError("We couldn't save the fixture. Please try again shortly.")
+      setServerError("We could not save the fixture. Please try again shortly.")
       setSubmitting(false)
       setShowSaveConfirm(false)
       return
@@ -112,7 +113,7 @@ export default function ManageFixtures() {
     } catch (error) {
       console.error("Fixture save response was invalid:", error)
       setServerError(
-        "The server returned an invalid response. Please try again.",
+        "The server returned an invalid response. Please try again shortly.",
       )
       setSubmitting(false)
       setShowSaveConfirm(false)
@@ -121,7 +122,7 @@ export default function ManageFixtures() {
 
     if (!response.ok) {
       setServerError(
-        getApiMessage(data, "We couldn't save the fixture. Please try again."),
+        getApiMessage(data, "We could not save the fixture. Please try again."),
       )
       setSubmitting(false)
       setShowSaveConfirm(false)
@@ -133,14 +134,14 @@ export default function ManageFixtures() {
     } catch (error) {
       console.error("Fixture list refresh failed after saving:", error)
       setServerError(
-        "The fixture was saved, but the list couldn't be refreshed.",
+        "The fixture was saved, but the list could not be refreshed.",
       )
       setSubmitting(false)
       setShowSaveConfirm(false)
       return
     }
 
-    setSuccess(editingId ? "Fixture updated." : "Fixture added.")
+    setSuccess(editingId ? "Fixture details updated." : "Fixture added.")
     resetForm()
     setSubmitting(false)
     setShowSaveConfirm(false)
@@ -148,7 +149,7 @@ export default function ManageFixtures() {
 
   const requestDelete = (fixture: Fixture) => {
     if (!fixture._id) {
-      setServerError("This fixture cannot be deleted because it has no ID.")
+      setServerError("This fixture cannot be removed because its ID is unavailable.")
       return
     }
     setServerError("")
@@ -159,7 +160,7 @@ export default function ManageFixtures() {
   const confirmDelete = async () => {
     const fixtureId = fixtureToDelete?._id
     if (!fixtureId) {
-      setServerError("This fixture cannot be deleted because it has no ID.")
+      setServerError("This fixture cannot be removed because its ID is unavailable.")
       setFixtureToDelete(null)
       return
     }
@@ -177,7 +178,7 @@ export default function ManageFixtures() {
     } catch (error) {
       console.error("Fixture deletion request failed:", error)
       setServerError(
-        "We couldn't delete the fixture. Please try again shortly.",
+        "We could not remove the fixture. Please try again shortly.",
       )
       setDeletingId(null)
       setFixtureToDelete(null)
@@ -190,7 +191,7 @@ export default function ManageFixtures() {
     } catch (error) {
       console.error("Fixture deletion response was invalid:", error)
       setServerError(
-        "The server returned an invalid response. Please try again.",
+        "The server returned an invalid response. Please try again shortly.",
       )
       setDeletingId(null)
       setFixtureToDelete(null)
@@ -201,7 +202,7 @@ export default function ManageFixtures() {
       setServerError(
         getApiMessage(
           data,
-          "We couldn't delete the fixture. Please try again.",
+          "We could not remove the fixture. Please try again.",
         ),
       )
       setDeletingId(null)
@@ -214,14 +215,14 @@ export default function ManageFixtures() {
     } catch (error) {
       console.error("Fixture list refresh failed after deletion:", error)
       setServerError(
-        "The fixture was deleted, but the list couldn't be refreshed.",
+        "The fixture was removed, but the list could not be refreshed.",
       )
       setDeletingId(null)
       setFixtureToDelete(null)
       return
     }
 
-    setSuccess("Fixture deleted.")
+    setSuccess("Fixture removed.")
     if (editingId === fixture._id) resetForm()
     setDeletingId(null)
     setFixtureToDelete(null)
@@ -248,8 +249,8 @@ export default function ManageFixtures() {
 
   const saveConfirmLabel = editingId ? "Update fixture" : "Add fixture"
   const saveConfirmPrompt = editingId
-    ? "Are you sure you would like to save these changes to this fixture?"
-    : "Are you sure you would like to add this fixture?"
+    ? "Would you like to save these changes to this fixture?"
+    : "Would you like to add this fixture to the schedule?"
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
@@ -258,11 +259,10 @@ export default function ManageFixtures() {
           Administration
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-beige">
-          Update Fixtures
+          Manage fixtures
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-text-muted">
-          Add fixtures, edit their details, or remove fixtures that are no
-          longer listed.
+          Add fixtures, refine match details, or remove fixtures from the schedule.
         </p>
       </section>
 
@@ -276,7 +276,7 @@ export default function ManageFixtures() {
               {editingId ? "Edit fixture" : "Add a fixture"}
             </h2>
             <p className="mt-2 text-sm text-text-muted">
-              Enter the match details below.
+              Enter the fixture details below.
             </p>
           </div>
 
@@ -307,7 +307,7 @@ export default function ManageFixtures() {
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-beige outline-none transition focus:border-champagne focus:ring-4 focus:ring-champagne/15"
                 >
                   <option value="" disabled>
-                    Select a venue
+                    Choose a venue
                   </option>
                   {draft.venue &&
                     !VENUE_OPTIONS.includes(
@@ -357,7 +357,7 @@ export default function ManageFixtures() {
               className="luxury-button luxury-button-primary px-5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? "Saving..."
+                ? "Saving fixture..."
                 : editingId
                   ? "Save changes"
                   : "Add fixture"}
@@ -381,11 +381,11 @@ export default function ManageFixtures() {
           </h2>
           {loadingFixtures ? (
             <p className="mt-4 text-sm text-text-muted" role="status">
-              Loading fixtures...
+              Loading the fixture schedule...
             </p>
           ) : fixtures === null ? (
             <p className="mt-4 text-sm text-text-muted" role="alert">
-              Fixtures couldn't be loaded. You can still add a fixture.
+              We could not load the fixture schedule. You can still add a fixture.
             </p>
           ) : fixtures.length === 0 ? (
             <p className="mt-4 text-sm text-text-muted">
@@ -433,7 +433,7 @@ export default function ManageFixtures() {
                       }
                       className="rounded-lg border border-border px-3 py-2 text-sm text-beige transition-colors hover:border-champagne disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      {deletingId === fixture._id ? "Deleting..." : "Delete"}
+                      {deletingId === fixture._id ? "Removing..." : "Remove"}
                     </button>
                   </div>
                 </li>
@@ -457,8 +457,8 @@ export default function ManageFixtures() {
         isOpen={fixtureToDelete !== null}
         prompt={
           fixtureToDelete
-            ? `Are you sure you would like to delete ${fixtureToDelete.home} vs ${fixtureToDelete.away}? This action cannot be undone.`
-            : "Are you sure you would like to delete this fixture?"
+            ? `Would you like to remove ${fixtureToDelete.home} vs ${fixtureToDelete.away} from the schedule? This action cannot be undone.`
+            : "Would you like to remove this fixture from the schedule?"
         }
         confirmLabel="Delete fixture"
         onCancel={() => {

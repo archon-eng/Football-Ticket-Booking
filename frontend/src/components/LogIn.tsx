@@ -21,13 +21,13 @@ export default function LogIn() {
             </span>
             <div>
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-champagne/80">
-                The Matchday awaits
+                Your next matchday awaits
               </p>
               <h1 className="max-w-md font-display text-4xl font-semibold leading-[1.05] tracking-normal text-beige sm:text-5xl lg:text-6xl">
                 Your seat is waiting.
               </h1>
               <p className="mt-6 max-w-sm text-base leading-relaxed text-text-secondary">
-                Sign in to continue planning your next matchday.
+                Sign in to continue planning a matchday worth remembering.
               </p>
             </div>
             <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted">
@@ -40,13 +40,13 @@ export default function LogIn() {
         <div className="flex flex-col justify-center bg-background/70 p-7 sm:p-10 lg:p-12">
           <div>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-champagne">
-              Continue to your account
+              Account access
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal text-beige">
-              Choose how to sign in
+              Select your account
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Select the account that brings you to your matchday.
+              Choose the account you would like to access.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export default function LogIn() {
                     User account
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    Browse fixtures and plan your matchday
+                    Explore fixtures and plan your next matchday
                   </span>
                 </span>
               </span>
@@ -86,7 +86,7 @@ export default function LogIn() {
                     Venue administration
                   </span>
                   <span className="mt-1 block text-sm text-muted">
-                    For venue and fixture administration
+                    Manage venue and fixture details
                   </span>
                 </span>
               </span>
@@ -102,7 +102,7 @@ export default function LogIn() {
               to="/signup"
               className="font-semibold text-champagne hover:text-beige hover:underline!"
             >
-              Create account
+              Create an account
             </NavLink>
           </p>
         </div>

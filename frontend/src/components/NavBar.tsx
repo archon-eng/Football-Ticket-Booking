@@ -19,7 +19,7 @@ export default function NavBar() {
       setShowSignOutConfirm(false)
     } catch (error) {
       console.error("Sign-out failed:", error)
-      setLogoutError("We couldn't sign you out. Please try again.")
+      setLogoutError("We could not sign you out. Please try again.")
     } finally {
       setSigningOut(false)
     }
@@ -64,7 +64,7 @@ export default function NavBar() {
             The experience
           </NavLink>
           <NavLink to="/faq" className={`${navClass} hidden lg:block`}>
-            Help
+            Guest services
           </NavLink>
         </nav>
 
@@ -98,7 +98,7 @@ export default function NavBar() {
                       to="/admin/fixtures"
                       className="block rounded-lg px-3 py-2 text-sm text-beige transition-colors hover:bg-surface-elevated focus-visible:bg-surface-elevated"
                     >
-                      Update Fixtures
+                      Manage fixtures
                     </NavLink>
                   )}
                   <button
@@ -139,7 +139,7 @@ export default function NavBar() {
       </div>
       <ConfirmDialog
         isOpen={showSignOutConfirm}
-        prompt="Are you sure you would like to sign out of your account?"
+        prompt="Would you like to sign out of your account?"
         confirmLabel="Sign out"
         cancelLabel="Cancel"
         onCancel={() => {

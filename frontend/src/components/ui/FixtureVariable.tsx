@@ -9,10 +9,10 @@ const formatFixtureDate = (date: Fixture["date"]) => {
   const parsedDate = new Date(date)
   if (Number.isNaN(parsedDate.getTime())) return date
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("en-US", {
     weekday: "short",
-    day: "numeric",
     month: "short",
+    day: "numeric",
     timeZone: "UTC",
   }).format(parsedDate)
 }

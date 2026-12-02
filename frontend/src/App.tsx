@@ -5,7 +5,7 @@ import BookingForm from "./components/BookingForm"
 import Dashboard from "./components/Dashboard"
 import FAQ from "./components/FAQ"
 import Fixtures from "./components/Fixtures"
-import Guidline from "./components/Guidline"
+import Guideline from "./components/Guideline"
 import LogIn from "./components/LogIn"
 import ManageFixtures from "./components/ManageFixtures"
 import NavBar from "./components/NavBar"
@@ -69,7 +69,7 @@ function RequireUser({ role }: { role?: User["role"] }) {
         className="mx-auto max-w-7xl px-5 py-12 text-sm text-text-muted"
         role="status"
       >
-        Checking your account...
+        Confirming your account...
       </p>
     )
   }
@@ -101,7 +101,7 @@ function App() {
           <Route path="fixtures" element={<Fixtures />} />
           <Route path="venues" element={<Venues />} />
           <Route path="booking" element={<Navigate to="/venues" replace />} />
-          <Route path="guideline" element={<Guidline />} />
+          <Route path="guideline" element={<Guideline />} />
           <Route path="faq" element={<FAQ />} />
           <Route path="forgot-password" element={<PasswordReset />} />
           <Route path="reset-password/:token" element={<PasswordReset />} />
