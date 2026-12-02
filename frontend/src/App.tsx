@@ -100,17 +100,18 @@ function App() {
           <Route path="fixtures" element={<Fixtures />} />
           <Route path="venues" element={<Venues />} />
           <Route path="booking" element={<Navigate to="/venues" replace />} />
-          <Route path="booking/form" element={<BookingForm />} />
           <Route path="guideline" element={<Guidline />} />
           <Route path="faq" element={<FAQ />} />
           <Route element={<RequireUser />}>
             <Route path="profile" element={<Profile />} />
+            <Route path="booking/form" element={<BookingForm />} />
+            <Route path="payment/success" element={<PaymentSuccess />} />
           </Route>
           <Route element={<RequireUser role="admin" />}>
             <Route path="admin/fixtures" element={<ManageFixtures />} />
           </Route>
-          <Route path="payment/success" element={<PaymentSuccess />} />
           <Route path="payment/cancel" element={<PaymentCancel />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>
       </Routes>
     </div>

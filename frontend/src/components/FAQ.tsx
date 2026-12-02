@@ -9,12 +9,12 @@ const questions = [
   {
     question: "Can I choose a seating tier?",
     answer:
-      "Yes. The estimate currently includes pitch-side, lower-tier, and upper-tier options. Final availability and pricing will be confirmed when checkout is introduced.",
+      "Yes. Pitch-side, lower-tier, and upper-tier options include clear per-ticket pricing, and confirmed bookings reserve the selected seats immediately.",
   },
   {
     question: "Is my seat reserved when I review an estimate?",
     answer:
-      "No. Reviewing an estimate does not reserve a seat. Checkout and ticket confirmation are not yet available.",
+      "No. Seat selection is held only when you confirm the booking. Confirmed seats are removed from availability for later visitors.",
   },
   {
     question: "Do I need an account to explore?",

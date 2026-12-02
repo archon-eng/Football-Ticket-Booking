@@ -1,3 +1,59 @@
+import { Link, useLocation } from "react-router-dom"
+
+interface BookingLocationState {
+  booking?: {
+    booking?: {
+      seats?: string[]
+      totalCents?: number
+    }
+  }
+  fixture?: {
+    home?: string
+    away?: string
+    date?: string
+    time?: string
+    venue?: string
+  }
+}
+
 export default function PaymentSuccess() {
-  return <div>PaymentSuccess</div>
+  const location = useLocation()
+  const state = location.state as BookingLocationState | null
+  const booking = state?.booking?.booking
+  const fixture = state?.fixture
+  const total = booking?.totalCents
+
+  return (
+    <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
+      <section className="luxury-card p-7 text-center sm:p-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">
+          Booking confirmed
+        </p>
+        <h1 className="mt-4 font-display text-4xl font-semibold text-beige">
+          Your seats are reserved.
+        </h1>
+        {fixture && (
+          <p className="mt-4 text-base text-text-secondary">
+            {fixture.home} vs {fixture.away} · {fixture.venue}
+          </p>
+        )}
+        {booking?.seats && (
+          <p className="mt-3 text-sm text-text-muted">
+            Seats: {booking.seats.join(", ")}
+          </p>
+        )}
+        {typeof total === "number" && (
+          <p className="mt-3 text-lg font-semibold text-champagne">
+            ${(total / 100).toFixed(2)} total
+          </p>
+        )}
+        <Link
+          to="/fixtures"
+          className="luxury-button luxury-button-primary mt-8"
+        >
+          View fixtures
+        </Link>
+      </section>
+    </div>
+  )
 }

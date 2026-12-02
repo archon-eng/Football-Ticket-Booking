@@ -1,10 +1,10 @@
-import { Document, Schema, model } from "mongoose"
+import { Document, Schema, Types, model } from "mongoose"
 
 export type BookingCategory = "pitch-side" | "lower-tier" | "upper-tier"
 
 export interface IBooking extends Document {
-  user: Schema.Types.ObjectId
-  fixture: Schema.Types.ObjectId
+  user: Types.ObjectId
+  fixture: Types.ObjectId
   category: BookingCategory
   seats: string[]
   unitPriceCents: number

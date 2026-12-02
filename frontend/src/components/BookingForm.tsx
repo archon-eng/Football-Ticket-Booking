@@ -68,11 +68,54 @@ export default function BookingForm() {
     (option) => option.key === selectedFixtureKeyValue,
   )
 
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    const fixtureId = selectedFixtureOption?.fixture._id
+    setSelectedSeats([])
+    setSeatError("")
+    if (!fixtureId) {
+      setOccupiedSeats([])
+      return
+    }
+
+    const controller = new AbortController()
+    fetch(`/api/auth/fixture/${encodeURIComponent(fixtureId)}/seats`, {
+      credentials: "include",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const data: unknown = await response.json()
+        if (
+          response.ok &&
+          typeof data === "object" &&
+          data !== null &&
+          Array.isArray((data as Record<string, unknown>).occupiedSeats)
+        ) {
+          setOccupiedSeats(
+            ((data as Record<string, unknown>).occupiedSeats as unknown[])
+              .filter((seat): seat is string => typeof seat === "string"),
+          )
+        } else {
+          setOccupiedSeats([])
+          setSeatError("Seat availability couldn't be loaded.")
+        }
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          console.error("Seat availability request failed:", error)
+          setSeatError("Seat availability couldn't be refreshed.")
+        }
+      })
+
+    return () => controller.abort()
+  }, [selectedFixtureOption?.fixture._id])
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+    setReviewMessage("")
+    setSeatError("")
 
     if (!selectedFixtureOption) {
-      setReviewMessage("Please select a fixture to review your estimate.")
+      setReviewMessage("Please select a fixture before booking.")
       return
     }
 
@@ -83,9 +126,42 @@ export default function BookingForm() {
       return
     }
 
-    setReviewMessage(
-      `Your estimate for ${quantity} ${quantity === 1 ? "ticket" : "tickets"} to ${selectedFixtureOption.label} is ready. Checkout is not currently available.`,
-    )
+    setSubmitting(true)
+    try {
+      const response = await fetch("/api/auth/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          fixtureId: selectedFixtureOption.fixture._id,
+          category: category.toLowerCase().replace(" ", "-"),
+          seats: selectedSeats,
+        }),
+      })
+      const data: unknown = await response.json()
+      if (!response.ok) {
+        const record =
+          typeof data === "object" && data !== null
+            ? (data as Record<string, unknown>)
+            : null
+        setReviewMessage(
+          typeof record?.message === "string"
+            ? record.message
+            : "We couldn't complete your booking. Please try again.",
+        )
+        return
+      }
+      navigate("/payment/success", {
+        state: { booking: data, fixture: selectedFixtureOption.fixture },
+      })
+    } catch (error) {
+      console.error("Booking request failed:", error)
+      setReviewMessage(
+        "We couldn't complete your booking. Please check your connection and try again.",
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const toggleSeat = (seat: string) => {
@@ -197,16 +273,23 @@ export default function BookingForm() {
 
             <SeatingPlan
               selectedSeats={selectedSeats}
+              occupiedSeats={occupiedSeats}
               maxSeats={6}
               onSeatToggle={toggleSeat}
             />
+            {seatError && (
+              <p role="alert" className="text-sm text-champagne">
+                {seatError}
+              </p>
+            )}
 
             <button
               type="submit"
-              disabled={!selectedFixtureOption}
+              disabled={!selectedFixtureOption || submitting}
               className="luxury-button luxury-button-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Review estimate <span aria-hidden="true">↗</span>
+              {submitting ? "Confirming..." : "Confirm booking"}{" "}
+              <span aria-hidden="true">↗</span>
             </button>
             {reviewMessage && (
               <p role="status" className="text-sm leading-6 text-champagne">
@@ -256,8 +339,8 @@ export default function BookingForm() {
             </div>
           </dl>
           <p className="mt-5 text-xs leading-5 text-text-muted">
-            Ticket costs only; no additional fees are added. Seats are not
-            reserved, and checkout is not currently available.
+            Ticket costs only; no additional fees are added. Confirming this
+            booking reserves the selected seats for your account.
           </p>
         </aside>
       </div>

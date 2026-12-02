@@ -165,7 +165,7 @@ export const signUp = async (req: Request, res: Response) => {
 
     if (role === "admin") {
       if (isPrivilegedAdminEmail(email)) {
-        const user = await User.create({
+        await User.create({
           username: name,
           email,
           passwordHash,
