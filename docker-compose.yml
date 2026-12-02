@@ -1,6 +1,6 @@
 x-build-args: &build-args
-  NODE_VERSION: "26.13.1"
-  PNPM_VERSION: "12.21.0"
+  NODE_VERSION: "26.14.0"
+  PNPM_VERSION: "12.25.1"
 
 services:
   mongo:
