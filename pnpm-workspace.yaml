@@ -3,5 +3,6 @@ packages:
   - "frontend"
   - "shared/*" # If you intend to share Zod schemas or types between FE and BE later (OPTIONAL)
 allowBuilds:
+  argon2: true
   core-js: true
   esbuild: true

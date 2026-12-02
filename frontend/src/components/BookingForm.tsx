@@ -4,9 +4,9 @@ import { useAuth, type Fixture } from "../context/AuthContext"
 import SeatingPlan from "./ui/SeatingPlan"
 
 const categories = [
-  { label: "Pitch-side", priceCents: 25 },
-  { label: "Lower tier", priceCents: 20 },
-  { label: "Upper tier", priceCents: 15 },
+  { label: "Pitch-side", priceCents: 2500 },
+  { label: "Lower tier", priceCents: 2000 },
+  { label: "Upper tier", priceCents: 1500 },
 ]
 
 const formatPrice = (cents: number) =>
@@ -38,7 +38,10 @@ export default function BookingForm() {
   const [category, setCategory] = useState(categories[0].label)
   const [selectedSeats, setSelectedSeats] = useState<string[]>([])
   const [reviewMessage, setReviewMessage] = useState("")
-  const [occupiedSeats, setOccupiedSeats] = useState<string[]>([])
+  const [seatAvailability, setSeatAvailability] = useState<{
+    fixtureId: string
+    occupiedSeats: string[]
+  } | null>(null)
   const [seatError, setSeatError] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const quantity = selectedSeats.length
@@ -67,9 +70,15 @@ export default function BookingForm() {
   const selectedFixtureOption = fixtureOptions.find(
     (option) => option.key === selectedFixtureKeyValue,
   )
+  const selectedFixtureId = selectedFixtureOption?.fixture._id
+  const availabilityIsCurrent =
+    !!selectedFixtureId && seatAvailability?.fixtureId === selectedFixtureId
+  const occupiedSeats = availabilityIsCurrent
+    ? seatAvailability.occupiedSeats
+    : []
 
   useEffect(() => {
-    const fixtureId = selectedFixtureOption?.fixture._id
+    const fixtureId = selectedFixtureId
     if (!fixtureId) {
       return
     }
@@ -87,12 +96,13 @@ export default function BookingForm() {
           data !== null &&
           Array.isArray((data as Record<string, unknown>).occupiedSeats)
         ) {
-          setOccupiedSeats(
-            ((data as Record<string, unknown>).occupiedSeats as unknown[])
-              .filter((seat): seat is string => typeof seat === "string"),
-          )
+          setSeatAvailability({
+            fixtureId,
+            occupiedSeats: (
+              (data as Record<string, unknown>).occupiedSeats as unknown[]
+            ).filter((seat): seat is string => typeof seat === "string"),
+          })
         } else {
-          setOccupiedSeats([])
           setSeatError("Seat availability couldn't be loaded.")
         }
       })
@@ -104,7 +114,7 @@ export default function BookingForm() {
       })
 
     return () => controller.abort()
-  }, [selectedFixtureOption?.fixture._id])
+  }, [selectedFixtureId])
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -120,6 +130,10 @@ export default function BookingForm() {
       setReviewMessage(
         "Select at least one available seat to review your estimate.",
       )
+      return
+    }
+    if (!availabilityIsCurrent) {
+      setSeatError("Please wait for seat availability to load.")
       return
     }
 
@@ -273,9 +287,15 @@ export default function BookingForm() {
             <SeatingPlan
               selectedSeats={selectedSeats}
               occupiedSeats={occupiedSeats}
+              disabled={!availabilityIsCurrent}
               maxSeats={6}
               onSeatToggle={toggleSeat}
             />
+            {selectedFixtureId && !availabilityIsCurrent && !seatError && (
+              <p className="text-sm text-text-muted" role="status">
+                Loading seat availability...
+              </p>
+            )}
             {seatError && (
               <p role="alert" className="text-sm text-champagne">
                 {seatError}

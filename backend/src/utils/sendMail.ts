@@ -1,7 +1,4 @@
-import bcrypt from "bcryptjs"
 import nodemailer from "nodemailer"
-
-const SALT_ROUNDS = 12
 
 // ==========================================
 // ENVIRONMENT & UTILITIES
@@ -28,33 +25,6 @@ const escapeHtml = (value: string) =>
     }
     return entities[character]
   })
-
-// ==========================================
-// SECURITY & CRYPTOGRAPHIC AUTHENTICATION
-// ==========================================
-
-export const hashPassword = async (plainPassword: string): Promise<string> => {
-  try {
-    return await bcrypt.hash(plainPassword, SALT_ROUNDS)
-  } catch {
-    throw new Error(
-      "We were unable to securely process the provided credentials. Please try again shortly.",
-    )
-  }
-}
-
-export const verifyPassword = async (
-  plainPassword: string,
-  storedHash: string,
-): Promise<boolean> => {
-  try {
-    return await bcrypt.compare(plainPassword, storedHash)
-  } catch {
-    throw new Error(
-      "We were unable to verify the provided credentials at this time. Please try again shortly.",
-    )
-  }
-}
 
 // ==========================================
 // EXECUTIVE ACCESS DISPATCH

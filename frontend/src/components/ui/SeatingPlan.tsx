@@ -1,6 +1,7 @@
 interface SeatingPlanProps {
   selectedSeats: string[]
   occupiedSeats: string[]
+  disabled?: boolean
   onSeatToggle: (seat: string) => void
   maxSeats: number
 }
@@ -12,6 +13,7 @@ const seats = Array.from({ length: 40 }, (_, index) => ({
 export default function SeatingPlan({
   selectedSeats,
   occupiedSeats,
+  disabled = false,
   onSeatToggle,
   maxSeats,
 }: SeatingPlanProps) {
@@ -56,13 +58,15 @@ export default function SeatingPlan({
             <button
               key={id}
               type="button"
-              disabled={occupied || (!isSelected && isAtLimit)}
+              disabled={disabled || occupied || (!isSelected && isAtLimit)}
               aria-label={`Seat ${id}, ${occupied ? "occupied" : isSelected ? "selected" : "available"}`}
               aria-pressed={isSelected}
               onClick={() => onSeatToggle(id)}
               className={`seat-control aspect-square border disabled:cursor-not-allowed ${
                 occupied
                   ? "rounded-sm border-border-subtle bg-surface-hover opacity-45"
+                  : disabled
+                    ? "rounded-sm border-border bg-surface text-text-muted opacity-45"
                   : isSelected
                     ? "rounded-sm border-champagne bg-champagne text-background shadow-[0_0_16px_rgb(214_193_155_/24%)]"
                     : "rounded-sm border-border bg-surface text-text-secondary hover:border-champagne/70 hover:bg-surface-hover hover:text-beige"

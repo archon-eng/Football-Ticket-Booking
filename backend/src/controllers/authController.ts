@@ -1,4 +1,3 @@
-import bcrypt from "bcryptjs"
 import type { Request, Response } from "express"
 import { z } from "zod"
 import { User, type IUser } from "../models/User.js"
@@ -12,6 +11,7 @@ import {
   setAuthCookie,
 } from "../utils/auth.js"
 import { sendAdminApprovalEmail } from "../utils/sendMail.js"
+import { hashPassword, verifyPassword } from "../utils/password.js"
 
 const emailSchema = z
   .string()
@@ -161,7 +161,7 @@ export const signUp = async (req: Request, res: Response) => {
       })
     }
 
-    const passwordHash = await bcrypt.hash(password, 10)
+    const passwordHash = await hashPassword(password)
 
     if (role === "admin") {
       if (isPrivilegedAdminEmail(email)) {
@@ -251,7 +251,7 @@ export const logIn = async (req: Request, res: Response) => {
       })
     }
 
-    const isMatch = await bcrypt.compare(password, user.passwordHash)
+    const isMatch = await verifyPassword(password, user.passwordHash)
     if (!isMatch || user.role !== role) {
       return res.status(401).json({
         message:

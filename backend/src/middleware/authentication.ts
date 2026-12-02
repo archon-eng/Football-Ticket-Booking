@@ -43,7 +43,7 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     if (
       typeof verified === "string" ||
       typeof verified.userId !== "string" ||
-      !/^[a-f\d]{30}$/i.test(verified.userId)
+      !/^[a-f\d]{24}$/i.test(verified.userId)
     ) {
       res.status(401).json({
         message: "Your session is no longer valid. Please sign in again.",
