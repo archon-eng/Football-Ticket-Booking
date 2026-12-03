@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
-    "test": "tsx --test test/password.test.ts",
+    "test": "tsx --test test/*.test.ts",
     "dev": "tsx watch src/server.ts",
     "lint": "oxlint",
     "build": "tsc",

@@ -3,6 +3,7 @@ import { Types } from "mongoose"
 import { z } from "zod"
 import { Booking, type BookingCategory } from "../models/Booking.js"
 import { Fixture } from "../models/Fixtures.js"
+import { getFixtureTimingStatus } from "../utils/fixtureTiming.js"
 
 const CATEGORY_PRICES: Record<BookingCategory, number> = {
   "pitch-side": 2500,
@@ -59,6 +60,29 @@ export const createBooking = async (req: Request, res: Response) => {
   const { fixtureId, category, seats } = result.data
 
   try {
+    const selectedFixture = await Fixture.findById(fixtureId).select("date time")
+    if (!selectedFixture) {
+      return res
+        .status(404)
+        .json({ message: "We could not find the requested match." })
+    }
+
+    const timingStatus = getFixtureTimingStatus(
+      selectedFixture.date,
+      selectedFixture.time,
+    )
+    if (timingStatus !== "available") {
+      const message =
+        timingStatus === "booking-closed"
+          ? "Ticket sales close 48 hours before kickoff."
+          : timingStatus === "in-progress"
+            ? "This match is already in progress."
+            : timingStatus === "finished"
+              ? "This match has finished."
+              : "This match is unavailable for booking."
+      return res.status(409).json({ message })
+    }
+
     const fixture = await Fixture.findOneAndUpdate(
       { _id: fixtureId, soldSeats: { $nin: seats } },
       { $addToSet: { soldSeats: { $each: seats } } },

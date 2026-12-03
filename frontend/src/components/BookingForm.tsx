@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState, type SubmitEvent } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { useAuth, type Fixture } from "../context/AuthContext"
+import useCurrentTime from "../hooks/useCurrentTime"
+import {
+  getFixtureTimingMessage,
+  getFixtureTimingStatus,
+} from "../utils/fixtureTiming"
 import SeatingPlan from "./ui/SeatingPlan"
 
 const categories = [
@@ -34,7 +39,11 @@ const getFixtureLabel = (fixture: Fixture) =>
 export default function BookingForm() {
   const { fixtures, loadingFixtures } = useAuth()
   const navigate = useNavigate()
-  const [selectedFixtureKey, setSelectedFixtureKey] = useState("")
+  const [searchParams] = useSearchParams()
+  const now = useCurrentTime()
+  const [selectedFixtureKey, setSelectedFixtureKey] = useState(
+    () => searchParams.get("fixture") ?? "",
+  )
   const [category, setCategory] = useState(categories[0].label)
   const [selectedSeats, setSelectedSeats] = useState<string[]>([])
   const [reviewMessage, setReviewMessage] = useState("")
@@ -44,11 +53,6 @@ export default function BookingForm() {
   } | null>(null)
   const [seatError, setSeatError] = useState("")
   const [submitting, setSubmitting] = useState(false)
-  const quantity = selectedSeats.length
-  const ticketPriceCents =
-    categories.find((item) => item.label === category)?.priceCents ?? 0
-  const totalCents = ticketPriceCents * quantity
-
   const fixtureOptions = useMemo(
     () =>
       (fixtures ?? []).map((fixture, index) => ({
@@ -71,6 +75,14 @@ export default function BookingForm() {
     (option) => option.key === selectedFixtureKeyValue,
   )
   const selectedFixtureId = selectedFixtureOption?.fixture._id
+  const fixtureTimingStatus = selectedFixtureOption
+    ? getFixtureTimingStatus(selectedFixtureOption.fixture, now)
+    : "unavailable"
+  const canBookSelectedFixture = fixtureTimingStatus === "available"
+  const quantity = canBookSelectedFixture ? selectedSeats.length : 0
+  const ticketPriceCents =
+    categories.find((item) => item.label === category)?.priceCents ?? 0
+  const totalCents = ticketPriceCents * quantity
   const availabilityIsCurrent =
     !!selectedFixtureId && seatAvailability?.fixtureId === selectedFixtureId
   const occupiedSeats = availabilityIsCurrent
@@ -79,7 +91,7 @@ export default function BookingForm() {
 
   useEffect(() => {
     const fixtureId = selectedFixtureId
-    if (!fixtureId) {
+    if (!fixtureId || !canBookSelectedFixture) {
       return
     }
 
@@ -114,7 +126,7 @@ export default function BookingForm() {
       })
 
     return () => controller.abort()
-  }, [selectedFixtureId])
+  }, [selectedFixtureId, canBookSelectedFixture])
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -123,6 +135,11 @@ export default function BookingForm() {
 
     if (!selectedFixtureOption) {
       setReviewMessage("Please select a match to continue.")
+      return
+    }
+
+    if (!canBookSelectedFixture) {
+      setReviewMessage(getFixtureTimingMessage(fixtureTimingStatus))
       return
     }
 
@@ -251,67 +268,76 @@ export default function BookingForm() {
               )}
             </div>
 
-            <fieldset>
-              <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">
-                Seating tier
-              </legend>
-              <div className="divide-y divide-border-subtle overflow-hidden rounded-xl border border-border">
-                {categories.map((item) => (
-                  <label
-                    key={item.label}
-                    className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-4 py-3 text-sm transition-colors hover:bg-surface-hover hover:text-beige"
-                  >
-                    <span className="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="category"
-                        value={item.label}
-                        checked={category === item.label}
-                        onChange={() => {
-                          setCategory(item.label)
-                          setReviewMessage("")
-                        }}
-                        className="accent-champagne"
-                      />
-                      <span className="text-beige">{item.label}</span>
-                    </span>
-                    <span className="tabular-nums text-text-secondary">
-                      {formatPrice(item.priceCents)}{" "}
-                      <span className="text-text-muted">/ seat</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            {canBookSelectedFixture && (
+              <>
+                <fieldset>
+                  <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">
+                    Seating tier
+                  </legend>
+                  <div className="divide-y divide-border-subtle overflow-hidden rounded-xl border border-border">
+                    {categories.map((item) => (
+                      <label
+                        key={item.label}
+                        className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-4 py-3 text-sm transition-colors hover:bg-surface-hover hover:text-beige"
+                      >
+                        <span className="flex items-center gap-3">
+                          <input
+                            type="radio"
+                            name="category"
+                            value={item.label}
+                            checked={category === item.label}
+                            onChange={() => {
+                              setCategory(item.label)
+                              setReviewMessage("")
+                            }}
+                            className="accent-champagne"
+                          />
+                          <span className="text-beige">{item.label}</span>
+                        </span>
+                        <span className="tabular-nums text-text-secondary">
+                          {formatPrice(item.priceCents)}{" "}
+                          <span className="text-text-muted">/ seat</span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-            <SeatingPlan
-              selectedSeats={selectedSeats}
-              occupiedSeats={occupiedSeats}
-              disabled={!availabilityIsCurrent}
-              maxSeats={6}
-              onSeatToggle={toggleSeat}
-            />
-            {selectedFixtureId && !availabilityIsCurrent && !seatError && (
-              <p className="text-sm text-text-muted" role="status">
-                Checking seat availability...
+                <SeatingPlan
+                  selectedSeats={selectedSeats}
+                  occupiedSeats={occupiedSeats}
+                  disabled={!availabilityIsCurrent}
+                  maxSeats={6}
+                  onSeatToggle={toggleSeat}
+                />
+                {selectedFixtureId && !availabilityIsCurrent && !seatError && (
+                  <p className="text-sm text-text-muted" role="status">
+                    Checking seat availability...
+                  </p>
+                )}
+                {seatError && (
+                  <p role="alert" className="text-sm text-champagne">
+                    {seatError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={!selectedFixtureOption || submitting}
+                  className="luxury-button luxury-button-primary disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {submitting
+                    ? "Confirming reservation..."
+                    : "Confirm reservation"}{" "}
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </>
+            )}
+            {selectedFixtureOption && !canBookSelectedFixture && (
+              <p className="text-sm leading-6 text-champagne" role="status">
+                {getFixtureTimingMessage(fixtureTimingStatus)}
               </p>
             )}
-            {seatError && (
-              <p role="alert" className="text-sm text-champagne">
-                {seatError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={!selectedFixtureOption || submitting}
-              className="luxury-button luxury-button-primary disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {submitting
-                ? "Confirming reservation..."
-                : "Confirm reservation"}{" "}
-              <span aria-hidden="true">↗</span>
-            </button>
             {reviewMessage && (
               <p role="status" className="text-sm leading-6 text-champagne">
                 {reviewMessage}
@@ -339,6 +365,11 @@ export default function BookingForm() {
                 ? "Loading match details..."
                 : "Match details will appear here once you select a match."}
           </p>
+          {selectedFixtureOption && (
+            <p className="mt-2 text-xs leading-5 text-champagne" role="status">
+              {getFixtureTimingMessage(fixtureTimingStatus)}
+            </p>
+          )}
           <p className="mt-3 text-xs leading-5 text-text-muted">
             {quantity > 0
               ? `Selected seats: ${selectedSeats.join(", ")}`

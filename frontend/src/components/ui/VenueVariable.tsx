@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom"
 import type { Fixture } from "../../context/AuthContext"
+import useCurrentTime from "../../hooks/useCurrentTime"
+import {
+  getFixtureTimingMessage,
+  getFixtureTimingStatus,
+} from "../../utils/fixtureTiming"
 
 interface VenueVariableProps {
   fixtures: Fixture[]
@@ -43,6 +48,7 @@ const formatFixtureDate = (date: Fixture["date"]) => {
 
 export default function VenueVariable({ fixtures }: VenueVariableProps) {
   const venues = groupFixturesByVenue(fixtures)
+  const now = useCurrentTime()
 
   if (venues.length === 0) {
     return (
@@ -86,9 +92,16 @@ export default function VenueVariable({ fixtures }: VenueVariableProps) {
                 }
                 className="grid gap-2 rounded-lg px-3 py-4 transition-colors hover:bg-surface-hover sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6"
               >
-                <p className="text-xs text-text-muted">
-                  {formatFixtureDate(fixture.date)} · {fixture.time}
-                </p>
+                <div>
+                  <p className="text-xs text-text-muted">
+                    {formatFixtureDate(fixture.date)} · {fixture.time}
+                  </p>
+                  <p className="mt-1 text-xs text-champagne" role="status">
+                    {getFixtureTimingMessage(
+                      getFixtureTimingStatus(fixture, now),
+                    )}
+                  </p>
+                </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.14em] text-champagne">
                     {fixture.competition}
